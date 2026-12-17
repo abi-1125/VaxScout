@@ -1,0 +1,15 @@
+"Protein","Length","Molecular_Weight","Isoelectric_Point","Instability_Index","GRAVY","Aromaticity"
+"nonstructural protein NS1 [Dengue virus 2]",352,39939.04,6.41,41.65,-0.511,0.088
+"protein pr [Dengue virus 2]",91,10533.91,5.55,43.1,-0.669,0.066
+"nonstructural protein NS3 [Dengue virus 2]",618,69389.57,8.51,38.49,-0.489,0.079
+"protein 2K [Dengue virus 2]",23,2432.83,4.05,36.77,0.991,0.043
+"nonstructural protein NS2A [Dengue virus 2]",218,23656.31,9.82,29.62,0.696,0.05
+"anchored capsid protein ancC [Dengue virus 2]",114,13166.93,12,56.4,-0.178,0.061
+"nonstructural protein NS2B [Dengue virus 2]",130,14045.12,4.45,43.99,0.33,0.054
+"membrane glycoprotein M [Dengue virus 2]",75,8412.81,8.39,39.86,0.369,0.093
+"membrane glycoprotein precursor prM [Dengue virus 2]",166,18928.7,6.4,44.35,-0.2,0.078
+"envelope protein E [Dengue virus 2]",495,54437.47,7.91,29.31,-0.109,0.073
+"nonstructural protein NS4A [Dengue virus 2]",127,13994.52,5.84,33.92,0.63,0.071
+"nonstructural protein NS4B [Dengue virus 2]",248,26767.07,9.01,28.94,0.277,0.069
+"capsid protein C [Dengue virus 2]",100,11737.08,12,57.55,-0.476,0.07
+"RNA-dependent RNA polymerase NS5 [Dengue virus 2]",900,103221.5,8.77,36.52,-0.603,0.09
