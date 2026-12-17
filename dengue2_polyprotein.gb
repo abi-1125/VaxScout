@@ -1,0 +1,331 @@
+LOCUS       NP_056776               3391 aa            linear   VRL 11-JUL-2019
+DEFINITION  polyprotein [dengue virus type 2].
+ACCESSION   NP_056776
+VERSION     NP_056776.2
+DBLINK      BioProject: PRJNA485481
+DBSOURCE    REFSEQ: accession NC_001474.2
+KEYWORDS    RefSeq.
+SOURCE      dengue virus type 2
+  ORGANISM  dengue virus type 2
+            Viruses; Riboviria; Orthornavirae; Kitrinoviricota; Flasuviricetes;
+            Amarillovirales; Flaviviridae; Orthoflavivirus; Euflavivirus;
+            Orthoflavivirus denguei.
+REFERENCE   1  (residues 1 to 3391)
+  AUTHORS   Kinney,R.M., Butrapet,S., Chang,G.J., Tsuchiya,K.R., Roehrig,J.T.,
+            Bhamarapravati,N. and Gubler,D.J.
+  TITLE     Construction of infectious cDNA clones for dengue 2 virus: strain
+            16681 and its attenuated vaccine derivative, strain PDK-53
+  JOURNAL   Virology 230 (2), 300-308 (1997)
+   PUBMED   9143286
+REFERENCE   2  (residues 1 to 3391)
+  CONSRTM   NCBI Genome Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-NOV-2007) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+REFERENCE   3  (residues 1 to 3391)
+  AUTHORS   Kinney,R.M., Butrapet,S., Chang,G.J., Tsuchiya,K.R., Roehrig,J.T.,
+            Bhamarapravati,N. and Gubler,D.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (28-JAN-1997) Division of Vector-Borne Infectious
+            Diseases, National Center for Infectious Diseases, Centers for
+            Disease Control and Prevention, Public Health Service, U.S.
+            Department of Health and Human Services, P.O. Box 2087, Fort
+            Collins, CO 80522, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AAB58782.
+            
+            On Nov 1, 2007 this sequence version replaced NP_056776.1.
+            Method: conceptual translation.
+FEATURES             Location/Qualifiers
+     source          1..3391
+                     /organism="dengue virus type 2"
+                     /strain="16681"
+                     /db_xref="taxon:11060"
+                     /geo_loc_name="Thailand"
+                     /collection_date="1964"
+     Protein         1..3391
+                     /product="polyprotein"
+                     /db_xref="VBRC:35916"
+                     /calculated_mol_wt=379674
+     mat_peptide     1..114
+                     /product="anchored capsid protein ancC"
+                     /protein_id="NP_739581.2"
+                     /db_xref="VBRC:35917"
+                     /calculated_mol_wt=13167
+     mat_peptide     1..100
+                     /product="capsid protein C"
+                     /protein_id="NP_739591.2"
+                     /db_xref="VBRC:35918"
+                     /calculated_mol_wt=11737
+     Region          5..114
+                     /region_name="Flavi_capsid"
+                     /note="Flavivirus capsid protein C; pfam01003"
+                     /db_xref="CDD:366413"
+     mat_peptide     115..280
+                     /product="membrane glycoprotein precursor prM"
+                     /protein_id="NP_739582.2"
+                     /db_xref="VBRC:35919"
+                     /calculated_mol_wt=18929
+     mat_peptide     115..205
+                     /product="protein pr"
+                     /name="peptide pr"
+                     /protein_id="YP_009164954.1"
+                     /calculated_mol_wt=10534
+     Region          120..198
+                     /region_name="Flavi_propep"
+                     /note="Flavivirus polyprotein propeptide; pfam01570"
+                     /db_xref="CDD:366710"
+     mat_peptide     206..280
+                     /product="membrane glycoprotein M"
+                     /protein_id="NP_739592.2"
+                     /db_xref="VBRC:35920"
+                     /calculated_mol_wt=8413
+     Site            order(206,208..217,219..221,223..224,233,263,274)
+                     /site_type="other"
+                     /note="glycoprotein E binding interface [polypeptide
+                     binding]"
+                     /db_xref="CDD:341208"
+     Region          207..280
+                     /region_name="Flavi_M"
+                     /note="Flavivirus envelope glycoprotein M; cl03065"
+                     /db_xref="CDD:470726"
+     mat_peptide     281..775
+                     /product="envelope protein E"
+                     /protein_id="NP_739583.2"
+                     /db_xref="VBRC:35921"
+                     /calculated_mol_wt=54438
+     Region          282..576
+                     /region_name="Flavi_glycoprot"
+                     /note="Flavivirus glycoprotein, central and dimerization
+                     domains; pfam00869"
+                     /db_xref="CDD:395698"
+     Region          585..674
+                     /region_name="Flavi_E_C"
+                     /note="Immunoglobulin-like domain III (C-terminal domain)
+                     of Flavivirus envelope glycoprotein E; cd12149"
+                     /db_xref="CDD:213392"
+     Site            order(590..591,593..594,601..602,646)
+                     /site_type="other"
+                     /note="homodimer interface [polypeptide binding]"
+                     /db_xref="CDD:213392"
+     Site            order(597,614,632..635,637)
+                     /site_type="other"
+                     /note="low pH domain interface [polypeptide binding]"
+                     /db_xref="CDD:213392"
+     Site            order(598,614,630..632,650)
+                     /site_type="other"
+                     /note="low pH trimer interface [polypeptide binding]"
+                     /db_xref="CDD:213392"
+     Region          679..775
+                     /region_name="flavi_E_stem"
+                     /note="flavivirus envelope glycoprotein E, stem/anchor
+                     domain; TIGR04240"
+                     /db_xref="CDD:213897"
+     mat_peptide     776..1127
+                     /product="nonstructural protein NS1"
+                     /protein_id="NP_739584.2"
+                     /db_xref="VBRC:35922"
+                     /calculated_mol_wt=39940
+     Region          777..1130
+                     /region_name="Flavi_NS1"
+                     /note="Flavivirus non-structural Protein NS1; pfam00948"
+                     /db_xref="CDD:279316"
+     mat_peptide     1128..1345
+                     /product="nonstructural protein NS2A"
+                     /protein_id="NP_739585.2"
+                     /db_xref="VBRC:35923"
+                     /calculated_mol_wt=23657
+     Region          1138..1320
+                     /region_name="Flavi_NS2A"
+                     /note="Flavivirus non-structural protein NS2A; pfam01005"
+                     /db_xref="CDD:279359"
+     mat_peptide     1346..1475
+                     /product="nonstructural protein NS2B"
+                     /protein_id="NP_739586.2"
+                     /db_xref="VBRC:35924"
+                     /calculated_mol_wt=14045
+     Region          1349..1475
+                     /region_name="Flavi_NS2B"
+                     /note="Flavivirus non-structural protein NS2B; pfam01002"
+                     /db_xref="CDD:279357"
+     mat_peptide     1476..2093
+                     /product="nonstructural protein NS3"
+                     /note="RNA-helicase; protease; ATPase; component of
+                     capping enzyme (RNA thriphosphatase)"
+                     /protein_id="NP_739587.2"
+                     /db_xref="VBRC:35925"
+                     /calculated_mol_wt=69391
+     Region          1493..1643
+                     /region_name="Peptidase_S7"
+                     /note="Peptidase S7, Flavivirus NS3 serine protease;
+                     pfam00949"
+                     /db_xref="CDD:395758"
+     Region          1660..1805
+                     /region_name="Flavi_DEAD"
+                     /note="Flavivirus DEAD domain; pfam07652"
+                     /db_xref="CDD:400138"
+     Region          1807..1951
+                     /region_name="SF2_C_viral"
+                     /note="C-terminal helicase domain of viral helicase;
+                     cd18806"
+                     /db_xref="CDD:350193"
+     Site            order(1814,1819,1822..1823,1911..1913)
+                     /site_type="other"
+                     /note="homodimer interface [polypeptide binding]"
+                     /db_xref="CDD:350193"
+     Site            order(1935,1938)
+                     /site_type="other"
+                     /note="putative ATP binding site [chemical binding]"
+                     /db_xref="CDD:350193"
+     mat_peptide     2094..2220
+                     /product="nonstructural protein NS4A"
+                     /protein_id="NP_739588.2"
+                     /db_xref="VBRC:35926"
+                     /calculated_mol_wt=13995
+     Region          2098..2240
+                     /region_name="Flavi_NS4A"
+                     /note="Flavivirus non-structural protein NS4A; pfam01350"
+                     /db_xref="CDD:279666"
+     mat_peptide     2221..2243
+                     /product="protein 2K"
+                     /protein_id="NP_739593.2"
+                     /db_xref="VBRC:35927"
+                     /calculated_mol_wt=2433
+     mat_peptide     2244..2491
+                     /product="nonstructural protein NS4B"
+                     /protein_id="NP_739589.2"
+                     /db_xref="VBRC:35928"
+                     /calculated_mol_wt=26768
+     Region          2244..2484
+                     /region_name="Flavi_NS4B"
+                     /note="Flavivirus non-structural protein NS4B; pfam01349"
+                     /db_xref="CDD:279665"
+     mat_peptide     2492..3391
+                     /product="RNA-dependent RNA polymerase NS5"
+                     /note="methyltransferase component of capping enzyme;
+                     nonstructural protein NS5"
+                     /protein_id="NP_739590.2"
+                     /db_xref="VBRC:35929"
+                     /calculated_mol_wt=103223
+     Region          2499..2733
+                     /region_name="capping_2-OMTase_Flaviviridae"
+                     /note="Cap-0 specific (nucleoside-2'-O-)-methyltransferase
+                     of flaviviridae; cd20761"
+                     /db_xref="CDD:467736"
+     Site            order(2505,2508..2509,2511,2641..2642,2705)
+                     /site_type="other"
+                     /note="nucleic acid substrate binding site [nucleotide
+                     binding]"
+                     /db_xref="CDD:467736"
+     Site            order(2572..2574,2577..2578,2595..2596,2621..2622,
+                     2637..2638)
+                     /site_type="other"
+                     /note="SAM binding site [chemical binding]"
+                     /db_xref="CDD:467736"
+     Region          2811..3374
+                     /region_name="Flavivirus_RdRp"
+                     /note="catalytic core domain of RNA-dependent RNA
+                     polymerase (RdRp) in the genus Flavivirus, within the
+                     family Flaviviridae of positive-sense single-stranded RNA
+                     (+ssRNA) viruses; cd23204"
+                     /db_xref="CDD:438054"
+     Site            order(2893,2897,2904..2905,2969,2973,2977,2984,3092..3098,
+                     3283,3286,3288)
+                     /site_type="inhibition"
+                     /note="inhibitor binding site [chemical binding]"
+                     /db_xref="CDD:438054"
+     Site            2945..2966
+                     /site_type="other"
+                     /note="conserved polymerase motif F"
+                     /db_xref="CDD:438054"
+     Site            order(2948,2965,2967,2973,2977,2981,2985,2998,3000..3002,
+                     3092..3095,3097..3098,3152..3155,3200..3201,3220,3228,
+                     3244..3245,3248..3249,3251..3252)
+                     /site_type="other"
+                     /note="RNA binding site [nucleotide binding]"
+                     /db_xref="CDD:438054"
+     Site            order(2949,2952,2960,2963,3030,3091..3092,3101,3154..3155,
+                     3201,3220,3228,3285..3287)
+                     /site_type="other"
+                     /note="NTP binding site [chemical binding]"
+                     /db_xref="CDD:438054"
+     Site            3020..3034
+                     /site_type="other"
+                     /note="conserved polymerase motif A"
+                     /db_xref="CDD:438054"
+     Site            3090..3113
+                     /site_type="other"
+                     /note="conserved polymerase motif B"
+                     /db_xref="CDD:438054"
+     Site            3145..3161
+                     /site_type="other"
+                     /note="conserved polymerase motif C"
+                     /db_xref="CDD:438054"
+     CDS             1..3391
+                     /gene="POLY"
+                     /locus_tag="DENV_gp1"
+                     /gene_synonym="polyprotein gene"
+                     /coded_by="NC_001474.2:97..10272"
+                     /note="contains structural proteins, C-prM/M-E and
+                     non-structural proteins, NS1-NS2A/B-NS3-NS4A/B-NS5"
+                     /db_xref="GeneID:1494449"
+ORIGIN      
+        1 mnnqrkkakn tpfnmlkrer nrvstvqqlt krfslgmlqg rgplklfmal vaflrfltip
+       61 ptagilkrwg tikkskainv lrgfrkeigr mlnilnrrrr sagmiimlip tvmafhlttr
+      121 ngephmivsr qekgksllfk tedgvnmctl mamdlgelce dtitykcpll rqnepedidc
+      181 wcnststwvt ygtcttmgeh rrekrsvalv phvgmgletr tetwmssega wkhvqrietw
+      241 ilrhpgftmm aailaytigt thfqralifi lltavtpsmt mrcigmsnrd fvegvsggsw
+      301 vdivlehgsc vttmaknkpt ldfeliktea kqpatlrkyc ieakltnttt esrcptqgep
+      361 slneeqdkrf vckhsmvdrg wgngcglfgk ggivtcamfr ckknmegkvv qpenleytiv
+      421 itphsgeeha vgndtgkhgk eikitpqssi teaeltgygt vtmecsprtg ldfnemvllq
+      481 menkawlvhr qwfldlplpw lpgadtqgsn wiqketlvtf knphakkqdv vvlgsqegam
+      541 htaltgatei qmssgnllft ghlkcrlrmd klqlkgmsys mctgkfkvvk eiaetqhgti
+      601 virvqyegdg spckipfeim dlekrhvlgr litvnpivte kdspvnieae ppfgdsyiii
+      661 gvepgqlkln wfkkgssigq mfettmrgak rmailgdtaw dfgslggvft sigkalhqvf
+      721 gaiygaafsg vswtmkilig viitwigmns rstslsvtlv lvgivtlylg vmvqadsgcv
+      781 vswknkelkc gsgifitdnv htwteqykfq pespsklasa iqkaheegic girsvtrlen
+      841 lmwkqitpel nhilsenevk ltimtgdikg imqagkrslr pqptelkysw ktwgkakmls
+      901 teshnqtfli dgpetaecpn tnrawnslev edygfgvftt niwlklkekq dvfcdsklms
+      961 aaikdnravh admgywiesa lndtwkieka sfievknchw pkshtlwsng vlesemiipk
+     1021 nlagpvsqhn yrpgyhtqit gpwhlgklem dfdfcdgttv vvtedcgnrg pslrtttasg
+     1081 klitewccrs ctlpplryrg edgcwygmei rplkekeenl vnslvtaghg qvdnfslgvl
+     1141 gmalfleeml rtrvgtkhai llvavsfvtl itgnmsfrdl grvmvmvgat mtddigmgvt
+     1201 ylallaafkv rptfaaglll rkltskelmm ttigivllsq stipetilel tdalalgmmv
+     1261 lkmvrnmeky qlavtimail cvpnavilqn awkvsctila vvsvsplllt ssqqktdwip
+     1321 laltikglnp taiflttlsr tskkrswpln eaimavgmvs ilassllknd ipmtgplvag
+     1381 glltvcyvlt grsadleler aadvkwedqa eisgsspils itisedgsms ikneeeeqtl
+     1441 tilirtgllv isglfpvsip itaaawylwe vkkqragvlw dvpspppmgk aeledgayri
+     1501 kqkgilgysq igagvykegt fhtmwhvtrg avlmhkgkri epswadvkkd lisygggwkl
+     1561 egewkegeev qvlalepgkn pravqtkpgl fktnagtiga vsldfspgts gspiidkkgk
+     1621 vvglygngvv trsgayvsai aqteksiedn peieddifrk rrltimdlhp gagktkrylp
+     1681 aivreaikrg lrtlilaptr vvaaemeeal rglpiryqtp airaehtgre ivdlmchatf
+     1741 tmrllspvrv pnynliimde ahftdpasia argyistrve mgeaagifmt atppgsrdpf
+     1801 pqsnapiide ereiperswn sghewvtdfk gktvwfvpsi kagndiaacl rkngkkviql
+     1861 srktfdseyv ktrtndwdfv vttdisemga nfkaervidp rrcmkpvilt dgeervilag
+     1921 pmpvthssaa qrrgrigrnp knendqyiym geplendedc ahwkeakmll dnintpegii
+     1981 psmfeperek vdaidgeyrl rgearktfvd lmrrgdlpvw layrvaaegi nyadrrwcfd
+     2041 gvknnqilee nveveiwtke gerkklkprw ldariysdpl alkefkefaa grksltlnli
+     2101 temgrlptfm tqkardaldn lavlhtaeag graynhalse lpetletlll ltllatvtgg
+     2161 iflflmsgrg igkmtlgmcc iitasillwy aqiqphwiaa siileffliv llipepekqr
+     2221 tpqdnqltyv viailtvvaa tmanemgfle ktkkdlglgs iatqqpesni ldidlrpasa
+     2281 wtlyavattf vtpmlrhsie nssvnvslta ianqatvlmg lgkgwplskm digvpllaig
+     2341 cysqvnpitl taalfllvah yaiigpglqa katreaqkra aagimknptv dgitvidldp
+     2401 ipydpkfekq lgqvmllvlc vtqvlmmrtt walcealtla tgpistlweg npgrfwntti
+     2461 avsmanifrg sylagagllf simknttntr rgtgnigetl gekwksrlna lgksefqiyk
+     2521 ksgiqevdrt lakegikrge tdhhavsrgs aklrwfvern mvtpegkvvd lgcgrggwsy
+     2581 ycgglknvre vkgltkggpg heepipmsty gwnlvrlqsg vdvffippek cdtllcdige
+     2641 sspnptveag rtlrvlnlve nwlnnntqfc ikvlnpymps viekmealqr kyggalvrnp
+     2701 lsrnsthemy wvsnasgniv ssvnmisrml inrftmrykk atyepdvdlg sgtrnigies
+     2761 eipnldiigk riekikqehe tswhydqdhp yktwayhgsy etkqtgsass mvngvvrllt
+     2821 kpwdvvpmvt qmamtdttpf gqqrvfkekv dtrtqepkeg tkklmkitae wlwkelgkkk
+     2881 tprmctreef trkvrsnaal gaiftdenkw ksareaveds rfwelvdker nlhlegkcet
+     2941 cvynmmgkre kklgefgkak gsraiwymwl garflefeal gflnedhwfs renslsgveg
+     3001 eglhklgyil rdvskkegga myaddtagwd tritledlkn eemvtnhmeg ehkklaeaif
+     3061 kltyqnkvvr vqrptprgtv mdiisrrdqr gsgqvgtygl ntftnmeaql irqmegegvf
+     3121 ksiqhltite eiavqnwlar vgrerlsrma isgddcvvkp lddrfasalt alndmgkirk
+     3181 diqqwepsrg wndwtqvpfc shhfhelimk dgrvlvvpcr nqdeligrar isqgagwslr
+     3241 etaclgksya qmwslmyfhr rdlrlaanai csavpshwvp tsrttwsiha khewmttedm
+     3301 ltvwnrvwiq enpwmedktp vesweeipyl gkredqwcgs ligltsratw akniqaainq
+     3361 vrsligneey tdympsmkrf rreeeeagvl w
+//
+
