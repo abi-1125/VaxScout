@@ -1,0 +1,2 @@
+seq #,peptide,start,end,peptide length,allele,peptide index,median binding percentile,netmhciipan_el core,netmhciipan_el score,netmhciipan_el percentile
+1,LPWLPGADTQGSNW,1,14,14,HLA-DRB1*01:01,1,59,WLPGADTQG,0.002559,59
