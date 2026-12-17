@@ -1,0 +1,3837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Residue Details for fold_2026_11_30_18_37_model_0.cif - MolProbity Next</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.2.5/css/buttons.bootstrap5.min.css">
+
+    <!-- Inlined custom CSS (variables + style) -->
+    <style>
+:root {
+  /* Brand palette */
+  --mp-olive:         #666633;
+  --mp-olive-dark:    #555522;
+  --mp-tan:           #999966;
+  --mp-tan-light:     #cccc99;
+  --mp-cream:         #f8f8f0;
+  --mp-cream-dark:    #e8e8d8;
+  --mp-maroon:        #660000;
+
+  /* Text */
+  --mp-text:          #333333;
+  --mp-text-muted:    #555555;
+  --mp-text-light:    #767676;
+
+  /* Links */
+  --mp-link:          #000099;
+
+  /* Functional */
+  --mp-success:       #336633;
+  --mp-danger:        #993333;
+  --mp-btn-bg:        #666633;
+  --mp-btn-hover:     #555522;
+  --mp-btn-disabled:  #999966;
+
+  /* Status (summary table) */
+  --mp-status-good:    #99ff99;
+  --mp-status-caution: #ffff99;
+  --mp-status-bad:     #ff9999;
+  /* File Quality rows have carried #ffcc66 since 17905e1 with no rule to
+     apply it; the commit said "amber coloring" and touched no stylesheet. */
+  --mp-status-notice:  #ffcc66;
+
+  /* Fonts */
+  /* Reading pages use Inter (self-hosted, @font-face in base.css). Results
+     pages use the narrower Arial so the dense residue table stays compact;
+     style.css sets it on their body. */
+  --mp-font-ui:    Inter, Arial, Geneva, Helvetica, sans-serif;
+  --mp-font-data:  Arial, Geneva, Helvetica, sans-serif;
+  /* Only the acknowledgements dedication. Palatino Linotype is the Windows
+     Palatino; without it Windows fell through to Times New Roman. */
+  --mp-font-serif: Optima, Palatino, "Palatino Linotype", Times, serif;
+  --mp-font-mono:  monospace;
+}
+
+body {
+    font-family: var(--mp-font-data);
+    background-color: var(--mp-cream);
+}
+
+.results-title-bar {
+  background-color: rgba(204, 204, 154, 0.42);
+  padding: 10px 15px;
+  border-radius: 5px;
+  flex-wrap: wrap;
+}
+.results-title-bar h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1 1 auto;
+  margin-bottom: 0;
+}
+
+h1 {
+  color: var(--mp-olive);
+}
+
+.extra-detail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+/* Rotamer names are terse strings like mmt, m-90, t80. Monospace keeps the
+   minus sign from reading as a hyphen in the surrounding prose. */
+.rotamer-call {
+    white-space: nowrap;
+}
+.rotamer-name {
+    font-family: var(--bs-font-monospace, monospace);
+    font-weight: 600;
+}
+
+/* Add some margin to separate column visibility from the new toggle */
+#columnVisibilityButtons {
+    margin-right: 1rem; /* Adjust as needed */
+}
+
+/* Style for EXTREME outliers: thicker, darker border around the colored box */
+.highlight-extreme {
+    border: 3px solid #b30000 !important; /* Thicker, darker red border */
+    background-color: #ee4d4d !important; /* More intense background for extreme */
+    color: white !important; /* Ensure text visibility on darker background */
+    font-weight: bold; /* Make the text bolder */
+    /* Adjust padding if the 3px border makes it too cramped inside the span */
+    /* Example: padding: 1px 3px; (original was 2px 5px, so reduced by 1px from each side to keep visual size) */
+}
+
+/* Optional: Make the background color even more intense for extreme outliers */
+.clash-overlap-display.extreme-outlier,
+.omega-display.extreme-outlier {
+    background-color: #ee4d4d; /* A more intense red for the highlighted text */
+    color: white;
+    font-weight: bold;
+}
+
+/* --- Consolidated Styling for ALL Outlier Boxes --- */
+/* This combines the display:flex and sizing, and applies to ALL relevant spans */
+.clash-overlap-display,
+.num-clashes-display,
+.ramachandran-display,
+.rotamer-display,
+.cbeta-display,
+.omega-display,
+.chiral-display,
+.planarity-display,
+.bond-display,
+.angle-display,
+.clash-bad, /* <-- Include clash-bad here now */
+.ramachandran-outlier, /* <-- Include generic outlier classes here */
+.rotamer-outlier,
+.cbeta-outlier-true,
+.omega-outlier-true,
+.chiral-outlier-true,
+.planarity-outlier-true,
+.bond-outlier-true,
+.angle-outlier-true,
+.cablam-display,
+.cablam-outlier-true,
+.chi5-display,
+.rna-pucker-outlier-true,
+.rna-suite-outlier-true,
+.undowser-outlier-true {
+    display: flex; /* Use flexbox to easily fill parent and center content */
+    align-items: center; /* Vertically center content */
+    justify-content: center; /* Horizontally center content */
+
+    width: 100%; /* Make the span fill the width of the td */
+    height: 100%; /* Make the span fill the height of the td */
+
+    padding: .25rem .5rem; /* Adjust padding as needed */
+    border-radius: .25rem; /* Rounded corners */
+    font-size: .85em; /* Slightly smaller text */
+    line-height: 1; /* Adjust line height if needed */
+    box-sizing: border-box; /* Include padding/border in total size */
+    
+    background-color: #ff76a9; /* Default background for most mild outliers */
+    color: white; /* Default text color for mild outliers */
+    font-weight: bold; /* Default bold for all outliers */
+    border: 1px solid transparent; /* Default thin transparent border */
+    /* Remove width: 100%; and height: 100%; from here if you had them on these.
+       These should be inline-block or similar to wrap content. */
+}
+
+/* Allowed Arg chi5 matches the amber badge-mild in the compact table. */
+.chi5-allowed {
+    background-color: #ffc107;
+    color: #000;
+}
+
+/* Mild tier (Rama/rotamer allowed, CaBLAM disfavored, small clashes), unbolded so
+   outliers stand out; the compact table's badge-mild */
+.mild-display {
+    background-color: #ffc107;
+    color: #000;
+    font-weight: normal;
+}
+
+/* Styles for summary table cell colors */
+div[data-status] {
+    padding: 2px 5px;
+    border-radius: 3px;
+    width: 100%; /* Make the span fill the width of the td */
+    height: 100%; /* Make the span fill the height of the td */
+
+    display: inline-block;
+}
+
+div[data-status="#99ff99"] {
+    background-color: var(--mp-status-good);
+}
+
+div[data-status="#ffff99"] {
+    background-color: var(--mp-status-caution);
+}
+
+div[data-status="#ff9999"] {
+    background-color: var(--mp-status-bad);
+}
+
+.header-color-box {
+    color: var(--mp-text);
+    
+    /* --- CRUCIAL: Padding and Border Radius --- */
+    padding: 0.5rem 0.75rem; 
+    border-radius: 0.3rem; 
+    border: 1px solid #ccc; /* And border */
+
+    font-weight: bold;
+    text-align: center;
+    
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    
+    width: auto;
+    min-width: 80px;
+    max-width: 150px;
+    height: auto;
+    min-height: 40px;
+
+    box-sizing: border-box;
+    white-space: normal;
+    line-height: 1.2;
+    
+}
+
+.dataTables_wrapper thead th {
+    background-color: transparent !important;
+    vertical-align: middle;
+    text-align: center;
+}
+
+/* Calculated (modelled) alternate conformations */
+.calculated-altloc {
+    font-style: italic;
+    color: var(--mp-text-muted);
+}
+
+/* Subtle background for calculated alt rows in the detailed table */
+#residueTable tr.calculated-alt-row {
+    background-color: #f8f8f8;
+}
+
+
+/* --- General Page Styles --- */
+.result-box {
+    border: 1px solid var(--mp-tan-light);
+    padding: 15px;
+    border-radius: .25rem;
+    margin-top: 1em;
+}
+
+/* --- Summary Table Styles --- */
+#summary-table td {
+    padding: 4px 8px !important;
+    vertical-align: middle !important;
+}
+
+/* Flipped Asn/Gln/His list under the summary's flip count */
+.mp-flip-menu { min-width: 12rem; }
+.mp-flip-items { display: block; max-height: 16rem; overflow-y: auto; }
+.mp-flip-items .dropdown-item { font-variant-numeric: tabular-nums; padding-top: .15rem; padding-bottom: .15rem; }
+
+#summary-table td[rowspan] {
+    vertical-align: middle;
+}
+
+#summary-table div[data-status],
+#summary-table div.status-plain {
+    display: block;
+    border-radius: 4px;
+    padding: 3px 6px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#summary-table div[data-status="#99ff99"] { background-color: var(--mp-status-good) !important; color: black; }
+#summary-table div[data-status="#ffff99"] { background-color: var(--mp-status-caution) !important; color: black; }
+#summary-table div[data-status="#ff9999"] { background-color: var(--mp-status-bad) !important; color: black; }
+#summary-table div[data-status="#ffcc66"] { background-color: var(--mp-status-notice) !important; color: black; }
+
+
+/* --- Multicrit Table Header Styles --- */
+.th-inner {
+    padding: 0.4rem;
+    border-radius: 4px;
+}
+
+.th-inner[data-status="#99ff99"] { background-color: var(--mp-status-good) !important; color: black; }
+.th-inner[data-status="#ffff99"] { background-color: var(--mp-status-caution) !important; color: black; }
+.th-inner[data-status="#ff9999"] { background-color: var(--mp-status-bad) !important; color: black; }
+
+/* --- Multicrit Table Cell Styles (for alternate conformations) --- */
+#multicrit-table td div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 75px;
+}
+
+#multicrit-table td div:not(:last-child) {
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 2px;
+    margin-bottom: 2px;
+}
+
+/* --- Multicrit Cell Coloring --- */
+#multicrit-table div[data-status="outlier"],
+#multicrit-table div[data-status="severe"] {
+    background-color: #ff76a9 !important;
+    border-radius: 4px;
+    padding: 3px 6px;
+    color: white;
+}
+
+#multicrit-table div[data-status="allowed"],
+#multicrit-table div[data-status="mild"] {
+    background-color: #ffb3cc !important;
+    border-radius: 4px;
+    padding: 3px 6px;
+}
+
+/* --- Custom Checkbox Styles for Dropdown --- */
+.dropdown-item .custom-control-label {
+    width: 100%; /* Makes the entire label clickable */
+}
+
+/* Style the checkmark */
+.custom-control-input:checked~.custom-control-label::before {
+    color: #fff;
+    border-color: var(--mp-olive);
+    background-color: var(--mp-olive);
+}
+
+/* Style the box */
+.custom-control-input:focus~.custom-control-label::before {
+    box-shadow: 0 0 0 0.2rem rgba(102, 102, 51, 0.25);
+}
+
+/* --- Checkbox Logic --- */
+.cell-detail { display: none; }
+.show-details .cell-detail { display: inline; }
+
+/* --- Results Page Layout --- */
+/* Override base template container to allow full-width layout on this page */
+main.container {
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Allow left column to shrink below content width in flexbox row */
+.col-lg-7 {
+    min-width: 0;
+}
+.dataTables_wrapper,
+.dt-container {
+    width: 100% !important;
+}
+.dt-container .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Residue Details heading row — switch CTA between full label and icon-only based on the
+   heading row's actual width (not viewport), so it works at narrow viewports AND when the
+   user drags the split-pane handle to shrink the left pane. */
+.rd-header-row {
+    container-type: inline-size;
+    container-name: rdheader;
+}
+.rd-cta-full { display: inline-flex; }
+.rd-cta-icon { display: none; }
+@container rdheader (max-width: 500px) {
+    .rd-cta-full { display: none; }
+    .rd-cta-icon { display: inline-flex; }
+}
+
+/* ── Split-pane layout ── */
+.split-pane-container {
+    display: flex;
+}
+.split-pane-left {
+    flex: 0 0 58.33%;   /* ~7/12, matches old col-lg-7 default */
+    min-width: 300px;
+    padding-right: 10px;
+    overflow: hidden;
+}
+.split-pane-right {
+    flex: 1;
+    min-width: 280px;
+}
+.split-pane-handle {
+    flex: 0 0 6px;
+    cursor: col-resize;
+    background: var(--mp-tan-light);
+    border-radius: 3px;
+    transition: background 0.15s;
+    position: relative;
+}
+.split-pane-handle:hover,
+.split-pane-handle.dragging {
+    background: var(--mp-olive);
+}
+/* Prevent text selection while dragging */
+.split-pane-container.dragging {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Sticky Molstar viewer panel */
+.sticky-viewer-wrapper {
+    position: sticky;
+    top: 10px;
+    height: calc(100vh - 20px);
+}
+.sticky-viewer-wrapper .result-box {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+#molstar-container {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+/*
+ * Mol* "Toggle Expanded Viewport" is NOT the browser Fullscreen API — it is a
+ * position:fixed CSS overlay (.msp-layout-expanded) that upstream ships with
+ * no z-index (unchanged across pdbe-molstar 3.3 through 3.12). Real fullscreen
+ * would clip the surrounding page for us; a CSS overlay does not, so page
+ * chrome can paint straight through it.
+ *
+ * Two separate stacking problems, and they need two separate fixes.
+ *
+ * 1. Inside the wrapper. Bootstrap gives the *active* button in a btn-group
+ *    z-index:1, and a positioned element with an explicit z-index paints above
+ *    a positioned element with z-index:auto regardless of DOM order. That put
+ *    #viewerToggleMolstar over the expanded GUI (and never its inactive
+ *    Moorhen/Kin siblings, which have no z-index). Giving the overlay a real
+ *    stacking level settles it.
+ *
+ * 2. Outside the wrapper. .sticky-viewer-wrapper is position:sticky, and
+ *    sticky ALWAYS creates a stacking context. That traps the entire Mol*
+ *    subtree: no z-index on the overlay, however large, can lift it above
+ *    chrome living outside the wrapper — verified, raising the overlay to
+ *    2000 changed nothing. The alpha banner's dismiss X (Bootstrap gives
+ *    .alert-dismissible .btn-close z-index:2) therefore still painted on top.
+ *    The fix has to raise the *wrapper's* own stacking level, which is what
+ *    the :has() rule does, and only while the viewer is expanded.
+ *
+ * 1040 keeps both below Bootstrap modals (1055) so the bug-report dialog
+ * still opens over an expanded viewer. On narrow screens the media query
+ * below makes the wrapper position:static, which creates no stacking context,
+ * so rule 1 alone already suffices there and rule 2 is inert.
+ */
+.msp-plugin .msp-layout-expanded {
+    z-index: 1040;
+}
+.sticky-viewer-wrapper:has(.msp-layout-expanded) {
+    z-index: 1040;
+}
+#moorhen-iframe,
+#kinemage-iframe {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border: none;
+}
+
+/* On small screens, stack columns and hide handle */
+@media (max-width: 991.98px) {
+    .split-pane-container {
+        flex-direction: column;
+    }
+    .split-pane-left {
+        flex: none;
+        min-width: 0;
+        width: 100% !important;
+    }
+    .split-pane-right {
+        flex: none;
+        min-width: 0;
+    }
+    .split-pane-handle {
+        display: none;
+    }
+    .sticky-viewer-wrapper {
+        position: static;
+        height: auto;
+    }
+    #molstar-container {
+        height: 400px;
+        flex: none;
+    }
+    #moorhen-iframe,
+    #kinemage-iframe {
+        height: 400px;
+        flex: none;
+    }
+}
+
+.result-box {
+    border: 1px solid var(--mp-tan-light);
+    border-radius: .25rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background-color: #fff;
+}
+.result-box h4 {
+    color: var(--mp-text);
+    margin-bottom: 1rem;
+}
+.result-item strong {
+    color: var(--mp-text-muted);
+}
+.score-card {
+    border: 1px solid var(--mp-tan-light);
+    padding: 15px;
+    margin: 10px;
+    border-radius: .25rem;
+    display: inline-block;
+    min-width: 180px;
+    text-align: center;
+}
+.score-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--mp-text);
+}
+.score-info {
+    font-size: 0.8em;
+    color: var(--mp-text-muted);
+}
+.clash-critical { color: red; font-weight: bold; }
+.clash-warning { color: orange; }
+.residue-has-clashes { background-color: #ffeeee; }
+
+/* Model Comparison Table */
+#modelComparisonTable {
+    font-size: 0.85rem;
+}
+#modelComparisonTable th {
+    white-space: nowrap;
+    text-align: center;
+    vertical-align: middle;
+}
+#modelComparisonTable td {
+    text-align: center;
+    white-space: nowrap;
+}
+#modelComparisonTable td small {
+    font-size: 0.75em;
+}
+#modelComparisonColToggle .btn.active {
+    background-color: var(--mp-btn-bg);
+    border-color: var(--mp-btn-bg);
+    color: white;
+}
+
+/* Clickable residue rows for Molstar integration */
+#compactResidueTable tbody tr {
+    cursor: pointer;
+}
+#compactResidueTable tbody tr.table-active {
+    outline: 2px solid var(--mp-olive);
+    background-color: var(--mp-cream) !important;
+}
+
+/* Detail section flex grid - wraps based on container width, not viewport */
+.detail-sections-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+.detail-sections-grid .detail-section {
+    flex: 1 1 140px;
+    min-width: 120px;
+}
+
+/* Compact table styles */
+#compactResidueTable .details-control {
+    font-size: 1.2em;
+    width: 30px;
+    cursor: pointer;
+    color: var(--mp-olive);
+    font-weight: bold;
+}
+#compactResidueTable .bg-light {
+    border: 2px solid var(--mp-tan-light);
+    border-radius: .25rem;
+    margin: 0.25rem 0.5rem;
+}
+#compactResidueTable tr.has-outlier {
+    background-color: #fff3cd !important;
+}
+#compactResidueTable .badge {
+    font-size: 0.7em;
+}
+/* Fixed-position badge slots so badges align vertically across rows */
+.badge-slot {
+    display: inline-block;
+    text-align: center;
+    vertical-align: middle;
+}
+.badge-slot .badge {
+    width: 100%;
+    margin: 0;
+}
+.badge-slot-sm { width: 38px; }  /* Cβ */
+.badge-slot-md { width: 46px; }  /* Rama, Rota, Angle, Bond, Clash, Suite */
+.badge-slot-lg { width: 54px; }  /* Omega, Chiral, Pucker, Pseudo */
+.badge-slot-xl { width: 62px; }  /* CaBLAM, CA Geom, Missing, Zero Occ */
+.badge-slot-xxl { width: 68px; } /* Intersect, Check Alt */
+
+/* Bootstrap's .text-warning is #ffc107, which is close to unreadable as body
+   text on a white panel. Used in the residue detail rows, where it has to be
+   read rather than just noticed. */
+.child-row-detail .text-warning,
+.child-row-item .text-warning { color: #8a6100 !important; }
+/* Severity-based badge colors (matching old MolProbity residue table) */
+.badge-mild { background-color: #ffc107 !important; color: #000 !important; }
+.badge-outlier { background-color: #ff76a9 !important; color: #000 !important; }
+.badge-severe { background-color: #ee4d4d !important; color: #fff !important; box-shadow: inset 0 0 0 3px #b33030; }
+.badge-grey { background-color: #6c757d !important; color: #fff !important; }
+/* Asn/Gln/His flip: information, not a severity. */
+.badge-flip { background-color: #dbe8fb !important; color: #0b3d7a !important; border: 1px solid #9ec5fe; }
+/* Hotspot tier badge colors (matching panel tabs and 3D viewer coloring) */
+.badge-hotspot-priority { background-color: #c0392b !important; color: #fff !important; }
+.badge-hotspot-secondary { background-color: #e67e22 !important; color: #fff !important; }
+/* Predicted structure category colors (from Williams et al. 2025) */
+.badge-barbed-wire { background-color: #ff69b4 !important; color: #000 !important; }
+.badge-unphysical { background-color: #9b59b6 !important; color: #fff !important; }
+.badge-pseudostructure { background-color: #daa520 !important; color: #000 !important; }
+
+/* Outlier coloring controls in viewer panel */
+#outlierColorControls .btn {
+    font-size: 0.75rem;
+    padding: 0.15rem 0.4rem;
+}
+
+/* Consensus badge styling with intensity */
+.consensus-badge {
+    transition: opacity 0.2s ease;
+}
+.consensus-badge.hidden-by-threshold {
+    display: none !important;
+}
+/* Placeholder badges for empty metric slots */
+.badge-placeholder {
+    display: none;
+    width: 100%;
+    margin: 0;
+    font-size: 0.7em;
+    padding: 0.25em 0.5em;
+    border: 1px dashed #ccc;
+    border-radius: 0.375rem;
+    color: #ccc;
+    background: transparent;
+}
+.show-placeholders .badge-placeholder {
+    display: inline-block;
+}
+.show-placeholders .badge-placeholder.placeholder-hidden {
+    display: none;
+}
+
+/* Working model overlay — shows validation changes from Moorhen edits */
+.badge-slot { position: relative; }
+.wm-indicator {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    font-size: 0.6em;
+    font-weight: bold;
+    line-height: 1;
+    z-index: 1;
+    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.wm-indicator-fixed {
+    background: #27ae60;
+    color: #fff;
+}
+.wm-indicator-new {
+    background: #e74c3c;
+    color: #fff;
+}
+.wm-fixed {
+    text-decoration: line-through !important;
+    opacity: 0.5;
+}
+.wm-worsened {
+    box-shadow: 0 0 0 2px #e67e22 !important;
+}
+.wm-new-outlier {
+    animation: wm-pulse 1.5s ease-in-out 2;
+}
+@keyframes wm-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+/* Working model banner */
+#workingModelBanner {
+    font-size: 0.85rem;
+    border: 1px solid #bee5eb;
+    border-radius: 0.375rem;
+}
+/* Changed residues panel */
+#changedResiduesPanel .card-header {
+    background: #f0f9ff;
+    border-bottom: 1px solid #bee5eb;
+}
+#changedResiduesPanel .wm-indicator {
+    position: relative;
+    top: auto;
+    right: auto;
+}
+#changedResiduesPanel tbody tr {
+    cursor: pointer;
+}
+#changedResiduesPanel tbody tr:hover {
+    background-color: var(--mp-cream) !important;
+}
+
+/* Child row compact expand items */
+.child-row-items { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.child-row-item { display: flex; align-items: baseline; gap: 0.4rem; padding: 0.15rem 0; }
+.child-row-label { font-weight: 600; font-size: 0.85rem; color: var(--mp-text-muted); white-space: nowrap; }
+.child-row-detail { font-size: 0.85rem; }
+
+/* Downloads dropdown coming-soon badges */
+#downloadsDropdown + .dropdown-menu .badge.bg-secondary {
+    font-size: 0.7em;
+    vertical-align: middle;
+}
+
+/* Mobile adjustments */
+@media (max-width: 767.98px) {
+    .results-title-bar {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.5rem;
+    }
+    .results-title-bar h1 {
+        font-size: 1.1rem;
+        white-space: normal;
+    }
+    .result-box {
+        padding: 1rem;
+    }
+    .score-card {
+        min-width: 140px;
+        margin: 5px;
+        padding: 10px;
+    }
+    .molprobity-summary .card-body {
+        padding: 0.75rem;
+    }
+    .molprobity-summary .card-title {
+        font-size: 0.85rem;
+    }
+    .molprobity-summary .card-text.h3 {
+        font-size: 1.4rem;
+    }
+    #resultsTabs .nav-link {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.75rem;
+    }
+}
+/* Ramachandran moves beside the Changed Residues list */
+.rama-arrows {
+    flex: 0 0 250px;
+    padding: 6px 8px;
+}
+
+.rama-arrows svg {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    margin-top: 4px;
+}
+
+
+/* Extra-detail toggle */
+.extra-detail { display: none !important; }
+#residueTable.show-extra-details .extra-detail { display: block !important; }
+
+/* Sort arrow positioning */
+.dt-button-collection .dt-button-active-a a { position: relative; }
+#residueTable thead th { position: relative !important; padding-right: 18px !important; }
+#residueTable thead th span.dt-column-order {
+    position: absolute !important;
+    right: 2px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+/* Responsive child rows grid */
+#residueTable td.child ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem 1rem;
+    list-style: none;
+    padding: 0.75rem;
+    margin: 0;
+    background: var(--mp-cream);
+    border: 1px solid var(--mp-tan-light);
+    border-radius: .25rem;
+}
+#residueTable td.child li { min-width: 0; }
+#residueTable td.child li [class*="-display"],
+#residueTable td.child li [class*="-outlier"],
+#residueTable td.child li .highlight-extreme,
+#residueTable td.child li .clash-bad {
+    width: auto; height: auto; display: inline;
+}
+@media (max-width: 767.98px) {
+    #residueTable td.child ul { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Summary sections flow into columns above the residue table */
+.export-summary #summary-table {
+    display: block;
+    columns: 3 330px;
+    column-gap: 1.25rem;
+    border: 0;
+    margin: 0;
+    font-size: 0.875rem;
+}
+.export-summary #summary-table thead { display: none; }
+.export-summary #summary-table tbody.summary-section {
+    display: table;
+    width: 100%;
+    break-inside: avoid;
+    margin-bottom: 0.75rem;
+}
+.export-summary #summary-table [data-bs-toggle="popover"],
+.export-summary #rama-plots-link { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid mt-4 px-4">
+        <h2>Residue-by-Residue Details</h2>
+        <p class="text-muted mb-1">fold_2026_11_30_18_37_model_0.cif</p>
+        <p class="text-muted small mb-3">
+            Exported from MolProbity Next on 2026-11-30 15:26 UTC
+        </p>
+
+        
+        <section class="export-summary mb-4">
+            <h3 class="h5 mb-2">Summary Statistics</h3>
+            
+<table id="summary-table" class="table table-sm table-bordered summary-stats-table">
+    <thead>
+        <tr>
+            <th>Metric</th>
+            <th>Count</th>
+            <th>Result</th>
+            <th>Goal</th>
+        </tr>
+    </thead>
+        
+        <tbody class="summary-section">
+        <tr class="table-secondary"><th colspan="4" class="fw-semibold">All-Atom Contacts</th></tr>
+        
+        <tr>
+            <td>Clashscore <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="100th percentile is the best among structures of comparable resolution; 0th is the worst. Computed with the rewritten reduce2 and probe2 engines, so values may differ slightly from the classic MolProbity server. <a href='/help/#clashes' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#99ff99">0.67</div></td>
+            <td><div data-status="#99ff99">100<sup>th</sup> %ile</div></td>
+            <td></td>
+        </tr>
+        
+        <tr id="flip-row">
+            <td>Asn/Gln/His flips <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="When hydrogens are added, Asn, Gln and His side chains may be turned 180&deg; if that fits their hydrogen bonds and contacts better. Clashscore, water validation and the hydrogen-added file use that model.">(?)</a></td>
+            <td colspan="3">
+                
+                <span id="flip-setting">Applied: 2 flipped</span>
+                
+            </td>
+        </tr>
+        
+
+        
+        
+
+        
+        
+        </tbody><tbody class="summary-section">
+        <tr class="table-secondary"><th colspan="4" class="fw-semibold">Protein Geometry</th></tr>
+        <tr>
+            <td>MolProbity score <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Combines clashscore, rotamer, and Ramachandran evaluations into a single score on the same scale as X-ray resolution. Lower is better. Because it incorporates the clashscore (computed with reduce2/probe2), it too may differ slightly from the classic MolProbity server. <a href='/help/#cutoffs' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#99ff99">1.51</div></td>
+            <td><div data-status="#99ff99">96<sup>th</sup> %ile</div></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Rotamer outliers <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Gly residues have no sidechains and are not counted. <a href='/help/#rotamers' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#99ff99">0 / 79</div></td>
+            <td><div data-status="#99ff99">0.0%</div></td>
+            <td>&lt;0.3%</td>
+        </tr>
+        <tr>
+            <td>Rotamer favored</td>
+            <td><div data-status="#99ff99">78 / 79</div></td>
+            <td><div data-status="#99ff99">98.7%</div></td>
+            <td>&gt;98%</td>
+        </tr>
+        <tr>
+            <td>Ramachandran outliers <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="φ or ψ is incomplete at chain ends, so those residues are not counted. <a href='/help/#ramachandran' target='_blank'>Learn more</a>">(?)</a>
+                <a class="ms-2 small" href="/analysis/808c68f8-d83a-4171-b03b-a8d15f26b727/ramachandran/" target="_blank" id="rama-plots-link">Plots</a></td>
+            <td><div data-status="#ff9999">7 / 103</div></td>
+            <td><div data-status="#ff9999">6.80%</div></td>
+            <td>&lt;0.05%</td>
+        </tr>
+        <tr>
+            <td>Ramachandran favored</td>
+            <td><div data-status="#ff9999">78 / 103</div></td>
+            <td><div data-status="#ff9999">75.7%</div></td>
+            <td>&gt;98%</td>
+        </tr>
+        
+        <tr>
+            <td>Rama-Z score <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Ramachandran Z-score measures how well the backbone dihedral angles match the expected distribution. |Z| &le; 2 is good, 2 &lt; |Z| &le; 3 warrants a look, and |Z| &gt; 3 is concerning. <a href='/help/#cutoffs' target='_blank'>Learn more</a>">(?)</a></td>
+            <td></td>
+            <td><div data-status="#ff9999">-5.38 ± 0.50</div></td>
+            <td>|Z| &le; 2</td>
+        </tr>
+        
+        <tr>
+            <td>Cβ deviations &gt;0.25Å <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Not all residues have a Cβ atom (e.g., Gly). <a href='/help/#cbeta' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#ff9999">2 / 82</div></td>
+            <td><div data-status="#ff9999">2.4%</div></td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>Arg &chi;5 twists &gt;20&deg; <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Rotation of the Arg guanidinium about NE-CZ, which conjugation holds planar. Nearly all well-ordered Arg at atomic resolution stay within 20&deg;, and none pass 30&deg;. <a href='/help/#arg-chi5' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#99ff99">0 / 1</div></td>
+            <td><div data-status="#99ff99">0.0%</div></td>
+            <td>0</td>
+        </tr>
+        
+
+        
+        </tbody><tbody class="summary-section">
+        <tr class="table-secondary"><th colspan="4" class="fw-semibold">Peptide Omegas</th></tr>
+        <tr>
+            <td>Cis Prolines <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Cis-prolines are reported for convenience, not flagged as outliers: roughly 5% of prolines are genuinely cis, so there is no universal cutoff and this row is left uncolored. <a href='/help/#cis-peptides' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div>0 / 12</div></td>
+            <td><div>0.0%</div></td>
+            <td><span class="text-muted">no cutoff</span></td>
+        </tr>
+        <tr>
+            <td>Cis non-Prolines</td>
+            <td><div data-status="#99ff99">0 / 92</div></td>
+            <td><div data-status="#99ff99">0.00%</div></td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>Twisted peptides</td>
+            <td><div data-status="#ff9999">6 / 104</div></td>
+            <td><div data-status="#ff9999">5.77%</div></td>
+            <td>0</td>
+        </tr>
+
+        
+        </tbody><tbody class="summary-section">
+        <tr class="table-secondary"><th colspan="4" class="fw-semibold">Low-resolution Criteria</th></tr>
+        <tr>
+            <td>CaBLAM outliers</td>
+            <td><div data-status="#ff9999">6 / 101</div></td>
+            <td><div data-status="#ff9999">5.9%</div></td>
+            <td>&lt;1.0%</td>
+        </tr>
+        <tr>
+            <td>CaBLAM disfavored</td>
+            <td><div data-status="#ff9999">13 / 101</div></td>
+            <td><div data-status="#ff9999">12.9%</div></td>
+            <td>&lt;5.0%</td>
+        </tr>
+        <tr>
+            <td>CA Geometry outliers</td>
+            <td><div data-status="#99ff99">0 / 101</div></td>
+            <td><div data-status="#99ff99">0.0%</div></td>
+            <td>&lt;0.5%</td>
+        </tr>
+        
+
+        
+        
+        </tbody><tbody class="summary-section">
+        <tr class="table-secondary"><th colspan="4" class="fw-semibold">Covalent Geometry <a tabindex="0" class="ms-1 text-primary small fw-normal" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Bond length, bond angle, chirality and planarity outliers for all molecule types (protein, nucleic acid, ligands). Re-run with &lsquo;Full&rsquo; geometry option for per-residue bond/angle counts.">(?)</a></th></tr>
+        <tr>
+            <td>Bad bonds</td>
+            <td><div data-status="#99ff99">0 / 774</div></td>
+            <td><div data-status="#99ff99">0.00%</div></td>
+            <td>0%</td>
+        </tr>
+        <tr>
+            <td>Bad angles</td>
+            <td><div data-status="#ff9999">5 / 1056</div></td>
+            <td><div data-status="#ff9999">0.47%</div></td>
+            <td>&lt;0.1%</td>
+        </tr>
+        
+        <tr>
+            <td>Chirality outliers <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Deviations from expected tetrahedral geometry at chiral centers, including handedness errors (e.g., D-amino acids in L-protein contexts).">(?)</a></td>
+            <td><div data-status="#99ff99">0 / 110</div></td>
+            <td></td>
+            <td>0</td>
+        </tr>
+        
+        
+        <tr>
+            <td>Planarity outliers <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Planar groups of amino acids, nucleotides and N-acetyl sugars (rings, amides, the peptide bond, guanidinium, bases) with an atom more than 4&sigma; from the group's best-fit plane, or an atom on a ring whose bond tilts out of the ring plane. Other ligands are not checked. <a href='/help/#planarity' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#99ff99">0 / 144</div></td>
+            <td><div data-status="#99ff99">0.00%</div></td>
+            <td>0</td>
+        </tr>
+        
+        
+
+        
+        
+
+        
+        
+
+        
+        
+
+        
+        
+        </tbody><tbody class="summary-section">
+        <tr class="table-secondary"><th colspan="4" class="fw-semibold">Spatial Hotspots <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Clusters of nearby residues with validation issues, grouped into Priority and Secondary tiers. Priority means at least two residues with serious damage (roughly a 1.0&Aring; clash or worse); Secondary means the next places worth checking, scaled to this structure&rsquo;s own score distribution.">(?)</a></th></tr>
+        <tr>
+            <td>Hotspot clusters</td>
+            <td><div data-status="#ffff99">2</div></td>
+            <td>9 residues</td>
+            <td>1 priority, 1 secondary</td>
+        </tr>
+        
+
+        
+        
+        </tbody><tbody class="summary-section">
+        <tr class="table-secondary"><th colspan="4" class="fw-semibold">Prediction Quality (AlphaFold3)</th></tr>
+        <tr>
+            <td>Mean pLDDT <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="pLDDT (predicted Local Distance Difference Test) measures confidence in the prediction. >90 is very high, 70-90 is confident, 50-70 is low, &lt;50 is very low. <a href='/help/#plddt' target='_blank'>Learn more</a>">(?)</a></td>
+            <td></td>
+            <td><div data-status="#ff7d45">41.4</div></td>
+            <td>&gt;70</td>
+        </tr>
+        <tr>
+            <td>Predictive <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Residues with high confidence and good packing. These regions can be trusted. <a href='/help/#barbed-wire' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#99ff99">0</div></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Near-predictive <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="High pLDDT with good packing but some outliers. Generally reliable regions. <a href='/help/#barbed-wire' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#ccffcc">46</div></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Unpacked high pLDDT <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="High pLDDT but low packing. These regions may have unreliable side-chain conformations. <a href='/help/#barbed-wire' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#cccccc">0</div></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Pseudostructure <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Low pLDDT with low packing and few outliers. These regions likely lack defined structure. <a href='/help/#barbed-wire' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#ffff99">45</div></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Barbed wire <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Low pLDDT with low packing and high outlier density. These are prediction artifacts. <a href='/help/#barbed-wire' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#ff9999">10</div></td>
+            <td></td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>Unphysical <a tabindex="0" class="ms-1 text-primary small" role="button" data-bs-toggle="popover" data-bs-custom-class="custom-popover" data-bs-trigger="focus" data-bs-content="Low pLDDT with high packing and high outliers, such as chain intersections. These are prediction artifacts. <a href='/help/#barbed-wire' target='_blank'>Learn more</a>">(?)</a></td>
+            <td><div data-status="#ff6666">0</div></td>
+            <td></td>
+            <td>0</td>
+        </tr>
+        
+    </tbody>
+</table>
+
+        </section>
+        <h3 class="h5 mb-2">Residues</h3>
+        
+
+        
+        <div class="row mb-3 align-items-center">
+            <div class="col-sm-12">
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <div id="columnVisibilityButtons" class="me-3"></div>
+                    <div class="form-check form-switch me-3">
+                        <input class="form-check-input" type="checkbox" id="showOutliersOnly">
+                        <label class="form-check-label" for="showOutliersOnly">Show Outliers Only</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggleExtraDetails">
+                        <label class="form-check-label" for="toggleExtraDetails">Show Extra Details</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+        <table id="residueTable" class="table table-striped table-hover table-bordered" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Chain ID</th>
+                    <th>ResID</th>
+                    <th>Res<br>Name</th>
+                    <th>Altloc</th>
+                    <th class="sev">MP-Triage</th>
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #99ff99;">
+                            Worst Clash<br>Overlap
+                        </div>
+                    </th>
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #99ff99;">
+                            Num Bad<br>Clashes
+                        </div>
+                    </th>
+                    
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #ff9999;">
+                            Rama<br>outliers
+                        </div>
+                    </th>
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #99ff99;">
+                            Rotamer<br>outliers
+                        </div>
+                    </th>
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #ffff99;">
+                            C&beta;<br>outliers
+                        </div>
+                    </th>
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #ff9999;">
+                            Omega<br>outliers
+                        </div>
+                    </th>
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #ff9999;">
+                            CaBLAM
+                        </div>
+                    </th>
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #99ff99;">
+                            Arg<br>&chi;5
+                        </div>
+                    </th>
+                    
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #99ff99;">
+                            Bond<br>Outliers
+                        </div>
+                    </th>
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #ffff99;">
+                            Angle<br>Outliers
+                        </div>
+                    </th>
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #99ff99;">
+                            Chiral<br>Outliers
+                        </div>
+                    </th>
+                    <th class="sev">
+                        <div class="header-color-box" style="background-color: #99ff99;">
+                            Planarity<br>Outliers
+                        </div>
+                    </th>
+                    
+                    
+                </tr>
+            </thead>
+            <tbody>
+                
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000001-">1</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 4</td>
+                    <td data-order="">0 / 5</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000002-">2</span></td>
+                    <td>THR</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1059.2981350387115">favored<span class="extra-detail"><small>Φ: -96.7°, Ψ: 124.5°</small></span></td>
+                    <td data-order="1067.2958185788925"><span class="rotamer-call">favored - <span class="rotamer-name">m</span></span><span class="extra-detail"><small>Chi: 306.4°</small></span></td>
+                    <td data-order="0.02402651925665322">0.02</td>
+                    <td data-order="3.833289609029947">trans<span class="extra-detail"><small>Angle: 176.2°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000003-">3</span></td>
+                    <td>ILE</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1057.7964268522717">favored<span class="extra-detail"><small>Φ: -91.6°, Ψ: 121.6°</small></span></td>
+                    <td data-order="1019.2842741150457"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 297.7°, 174.8°</small></span></td>
+                    <td data-order="0.08983633976739291">0.09</td>
+                    <td data-order="7.261062845707755">trans<span class="extra-detail"><small>Angle: 172.7°</small></span></td>
+                    <td data-order="10.328237715593566">0.672</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000004-">4</span></td>
+                    <td>VAL</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1060.517894873761">favored<span class="extra-detail"><small>Φ: -106.3°, Ψ: 112.4°</small></span></td>
+                    <td data-order="1049.756522967738"><span class="rotamer-call">favored - <span class="rotamer-name">t</span></span><span class="extra-detail"><small>Chi: 181.4°</small></span></td>
+                    <td data-order="0.046989740751795">0.05</td>
+                    <td data-order="2.9921306536603822">trans<span class="extra-detail"><small>Angle: 177.0°</small></span></td>
+                    <td data-order="10.272752536444422">0.727</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000005-">5</span></td>
+                    <td>ILE</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1060.9899152167452">favored<span class="extra-detail"><small>Φ: -94.2°, Ψ: 117.9°</small></span></td>
+                    <td data-order="1040.0067531044342"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 303.4°, 176.6°</small></span></td>
+                    <td data-order="0.06895551108964008">0.07</td>
+                    <td data-order="6.6224140041243515">trans<span class="extra-detail"><small>Angle: 173.4°</small></span></td>
+                    <td data-order="10.304551792789756">0.695</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000006-">6</span></td>
+                    <td>ARG</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1064.2878425934807">favored<span class="extra-detail"><small>Φ: -102.1°, Ψ: 117.9°</small></span></td>
+                    <td data-order="1005.89834473707"><span class="rotamer-call">favored - <span class="rotamer-name">mtt180</span></span><span class="extra-detail"><small>Chi: 294.1°, 185.7°, 186.5°, 186.4°</small></span></td>
+                    <td data-order="0.028836550228131353">0.03</td>
+                    <td data-order="8.701771376650441">trans<span class="extra-detail"><small>Angle: 171.3°</small></span></td>
+                    <td data-order="10.27266175999915">0.727</td>
+                    <td data-order="3.4">3.4&deg;</td>
+                    
+                    <td data-order="">0 / 12</td>
+                    <td data-order="">0 / 17</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000007-">7</span></td>
+                    <td>VAL</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1051.4660245083164">favored<span class="extra-detail"><small>Φ: -101.1°, Ψ: 118.9°</small></span></td>
+                    <td data-order="1072.573687660175"><span class="rotamer-call">favored - <span class="rotamer-name">t</span></span><span class="extra-detail"><small>Chi: 186.0°</small></span></td>
+                    <td data-order="0.05084350239459934">0.05</td>
+                    <td data-order="6.199973565322551">trans<span class="extra-detail"><small>Angle: 173.8°</small></span></td>
+                    <td data-order="10.283781041807899">0.716</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000008-">8</span></td>
+                    <td>GLN</td>
+                    <td>-</td>
+                    <td data-order="1.3"><div data-status="#ffff99">1.3</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1061.1810732209067">favored<span class="extra-detail"><small>Φ: -109.5°, Ψ: 119.2°</small></span></td>
+                    <td data-order="1061.7159381422323"><span class="rotamer-call">favored - <span class="rotamer-name">tt0</span></span><span class="extra-detail"><small>Chi: 195.6°, 168.3°, 12.1°</small></span></td>
+                    <td data-order="0.08644500093301025">0.09</td>
+                    <td data-order="3.019165661473437">trans<span class="extra-detail"><small>Angle: 177.0°</small></span></td>
+                    <td data-order="10.29899309233807">0.701</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="4.380283972259662"><span class="angle-display angle-outlier-true">1 outlier / 15</span><span class="extra-detail"><small>Worst: OE1-CD-NE2: 118.2° (target 122.6°, dev -4.38σ)</small></span></td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000009-">9</span></td>
+                    <td>TYR</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1066.320477862504">favored<span class="extra-detail"><small>Φ: -90.8°, Ψ: 135.5°</small></span></td>
+                    <td data-order="1013.1172684946114"><span class="rotamer-call">favored - <span class="rotamer-name">m-80</span></span><span class="extra-detail"><small>Chi: 301.9°, 278.3°</small></span></td>
+                    <td data-order="0.038926117064317214">0.04</td>
+                    <td data-order="0.20514283993594518">trans<span class="extra-detail"><small>Angle: -179.8°</small></span></td>
+                    <td data-order="10.598027205975953">0.402</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 14</td>
+                    <td data-order="">0 / 21</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000010-">10</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1049.213310163521">favored<span class="extra-detail"><small>Φ: -73.7°, Ψ: 156.5°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="13.862852922754598">trans<span class="extra-detail"><small>Angle: 166.1°</small></span></td>
+                    <td data-order="10.628770966372873">0.371</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 9</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000011-">11</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="1.0"><div data-status="#ffff99">1.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1095.8674060640606">favored<span class="extra-detail"><small>Φ: -72.3°, Ψ: 114.9°</small></span></td>
+                    <td data-order="1025.1796400961375"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 28.9°, 328.0°, 23.6°</small></span></td>
+                    <td data-order="0.06035346334774071">0.06</td>
+                    <td data-order="0.5768906515447441">trans<span class="extra-detail"><small>Angle: 179.4°</small></span></td>
+                    <td data-order="20.98178243519725"><span class="cablam-display mild-display">Disfavored</span><span class="extra-detail"><small>Score: 0.018, CA geom: 0.044</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000012-">12</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1094.0453930432939">favored<span class="extra-detail"><small>Φ: -174.7°, Ψ: 141.6°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="8.965737146458878">trans<span class="extra-detail"><small>Angle: 171.0°</small></span></td>
+                    <td data-order="10.845343059841158">0.155</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 9</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000013-">13</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="1.0"><div data-status="#ffff99">1.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.551385476946"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -82.5°, Ψ: 105.7°</small></span></td>
+                    <td data-order="1040.1111273771887"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 31.9°, 329.8°, 17.8°</small></span></td>
+                    <td data-order="0.054836097047241614">0.05</td>
+                    <td data-order="2.7889212843387554">trans<span class="extra-detail"><small>Angle: 177.2°</small></span></td>
+                    <td data-order="20.968105263951895"><span class="cablam-display mild-display">Disfavored</span><span class="extra-detail"><small>Score: 0.032, CA geom: 0.080</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000014-">14</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1073.4283002803286">favored<span class="extra-detail"><small>Φ: -159.2°, Ψ: 155.5°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="6.2944630964883">trans<span class="extra-detail"><small>Angle: 173.7°</small></span></td>
+                    <td data-order="10.552004311175585">0.448</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000015-">15</span></td>
+                    <td>LYS</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1069.449373989744">favored<span class="extra-detail"><small>Φ: -57.5°, Ψ: 127.1°</small></span></td>
+                    <td data-order="1005.6470974556426"><span class="rotamer-call">favored - <span class="rotamer-name">mttt</span></span><span class="extra-detail"><small>Chi: 284.8°, 183.1°, 177.3°, 179.4°</small></span></td>
+                    <td data-order="0.015482385858172323">0.02</td>
+                    <td data-order="6.607715705205152">trans<span class="extra-detail"><small>Angle: 173.4°</small></span></td>
+                    <td data-order="10.70421750419345">0.296</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000016-">16</span></td>
+                    <td>GLN</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1077.231774916337">favored<span class="extra-detail"><small>Φ: -96.2°, Ψ: 110.5°</small></span></td>
+                    <td data-order="1023.9372697101637"><span class="rotamer-call">favored - <span class="rotamer-name">mt0</span></span><span class="extra-detail"><small>Chi: 297.4°, 172.9°, 6.7°</small></span></td>
+                    <td data-order="0.05542894534121432">0.06</td>
+                    <td data-order="4.047512252747197">trans<span class="extra-detail"><small>Angle: -176.0°</small></span></td>
+                    <td data-order="10.373690571741083">0.626</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000017-">17</span></td>
+                    <td>ASP</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1079.7426091813115">favored<span class="extra-detail"><small>Φ: -91.2°, Ψ: 109.0°</small></span></td>
+                    <td data-order="1043.8162503608007"><span class="rotamer-call">favored - <span class="rotamer-name">m-30</span></span><span class="extra-detail"><small>Chi: 285.1°, 326.7°</small></span></td>
+                    <td data-order="0.0858229321958408">0.09</td>
+                    <td data-order="13.44011832718104">trans<span class="extra-detail"><small>Angle: 166.6°</small></span></td>
+                    <td data-order="10.282917299015956">0.717</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000018-">18</span></td>
+                    <td>VAL</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1083.799723020194">favored<span class="extra-detail"><small>Φ: -88.2°, Ψ: 106.1°</small></span></td>
+                    <td data-order="1057.6114652302456"><span class="rotamer-call">favored - <span class="rotamer-name">t</span></span><span class="extra-detail"><small>Chi: 183.0°</small></span></td>
+                    <td data-order="0.05257991267132557">0.05</td>
+                    <td data-order="5.2238733228859076">trans<span class="extra-detail"><small>Angle: 174.8°</small></span></td>
+                    <td data-order="10.280955021550442">0.719</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000019-">19</span></td>
+                    <td>VAL</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1086.5751517952367">favored<span class="extra-detail"><small>Φ: -88.6°, Ψ: 103.0°</small></span></td>
+                    <td data-order="1058.9517238413575"><span class="rotamer-call">favored - <span class="rotamer-name">t</span></span><span class="extra-detail"><small>Chi: 183.2°</small></span></td>
+                    <td data-order="0.08665061329854432">0.09</td>
+                    <td data-order="8.77666181440577">trans<span class="extra-detail"><small>Angle: 171.2°</small></span></td>
+                    <td data-order="10.277368573077766">0.723</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000020-">20</span></td>
+                    <td>VAL</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1086.671728125143">favored<span class="extra-detail"><small>Φ: -88.5°, Ψ: 103.0°</small></span></td>
+                    <td data-order="1061.3902290776327"><span class="rotamer-call">favored - <span class="rotamer-name">t</span></span><span class="extra-detail"><small>Chi: 183.7°</small></span></td>
+                    <td data-order="0.06872052128418783">0.07</td>
+                    <td data-order="9.924116580532427">trans<span class="extra-detail"><small>Angle: 170.1°</small></span></td>
+                    <td data-order="10.291311016781037">0.709</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000021-">21</span></td>
+                    <td>LEU</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1086.7870590878847">favored<span class="extra-detail"><small>Φ: -77.7°, Ψ: 111.1°</small></span></td>
+                    <td data-order="1005.097801536118"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 297.5°, 174.9°</small></span></td>
+                    <td data-order="0.05517519264621205">0.06</td>
+                    <td data-order="10.533894352467371">trans<span class="extra-detail"><small>Angle: 169.5°</small></span></td>
+                    <td data-order="10.460084947973268">0.540</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000022-">22</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1092.1691238477538">favored<span class="extra-detail"><small>Φ: -63.9°, Ψ: 115.4°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="8.467544616751525">trans<span class="extra-detail"><small>Angle: 171.5°</small></span></td>
+                    <td data-order="10.527504320244653">0.472</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000023-">23</span></td>
+                    <td>SER</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1078.743234881663">favored<span class="extra-detail"><small>Φ: -79.3°, Ψ: 118.5°</small></span></td>
+                    <td data-order="1072.9262878658271"><span class="rotamer-call">favored - <span class="rotamer-name">p</span></span><span class="extra-detail"><small>Chi: 54.2°</small></span></td>
+                    <td data-order="0.026278637870780996">0.03</td>
+                    <td data-order="9.309736049846606">trans<span class="extra-detail"><small>Angle: 170.7°</small></span></td>
+                    <td data-order="10.459146312276546">0.541</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 7</td>
+                    <td data-order="">0 / 11</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000024-">24</span></td>
+                    <td>GLN</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1067.0839538783712">favored<span class="extra-detail"><small>Φ: -80.2°, Ψ: 127.9°</small></span></td>
+                    <td data-order="1064.6045718870241"><span class="rotamer-call">favored - <span class="rotamer-name">tt0</span></span><span class="extra-detail"><small>Chi: 198.4°, 171.8°, 14.2°</small></span></td>
+                    <td data-order="0.08930055024025761">0.09</td>
+                    <td data-order="14.26369637132683">trans<span class="extra-detail"><small>Angle: 165.7°</small></span></td>
+                    <td data-order="10.604205167229441">0.396</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000025-">25</span></td>
+                    <td>GLU</td>
+                    <td>-</td>
+                    <td data-order="5.0"><div data-status="#ff9999">5.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="3099.963214371954"><span class="ramachandran-display ramachandran-outlier">outlier</span><span class="extra-detail"><small>Φ: -61.0°, Ψ: 95.1°</small></span></td>
+                    <td data-order="1088.4373512912139"><span class="rotamer-call">favored - <span class="rotamer-name">mt-10</span></span><span class="extra-detail"><small>Chi: 273.6°, 188.8°, 144.7°</small></span></td>
+                    <td data-order="0.035362400761767145">0.04</td>
+                    <td data-order="8.34215131710829">trans<span class="extra-detail"><small>Angle: 171.7°</small></span></td>
+                    <td data-order="10.529887950631675">0.470</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000026-">26</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1093.5401927665976">favored<span class="extra-detail"><small>Φ: -72.6°, Ψ: 118.1°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="19.110035964475856">trans<span class="extra-detail"><small>Angle: 160.9°</small></span></td>
+                    <td data-order="10.614871131465632">0.385</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000027-">27</span></td>
+                    <td>ALA</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2099.943620790272"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -60.4°, Ψ: 97.9°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="0.07368926743092699">0.07</td>
+                    <td data-order="7.092170011186084">trans<span class="extra-detail"><small>Angle: 172.9°</small></span></td>
+                    <td data-order="10.508127825018926">0.492</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 6</td>
+                    <td data-order="">0 / 10</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000028-">28</span></td>
+                    <td>MET</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1096.168467751172">favored<span class="extra-detail"><small>Φ: -74.2°, Ψ: 101.0°</small></span></td>
+                    <td data-order="1037.7549660790814"><span class="rotamer-call">favored - <span class="rotamer-name">mtp</span></span><span class="extra-detail"><small>Chi: 294.7°, 187.4°, 85.4°</small></span></td>
+                    <td data-order="0.03190497741218446">0.03</td>
+                    <td data-order="8.555280591518454">trans<span class="extra-detail"><small>Angle: 171.4°</small></span></td>
+                    <td data-order="10.344632157077609">0.655</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000029-">29</span></td>
+                    <td>HIS</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1096.0683787141083">favored<span class="extra-detail"><small>Φ: -77.5°, Ψ: 83.9°</small></span></td>
+                    <td data-order="1097.1611454621248"><span class="rotamer-call">favored - <span class="rotamer-name">m90</span></span><span class="extra-detail"><small>Chi: 267.2°, 81.2°</small></span></td>
+                    <td data-order="0.09448509543703411">0.09</td>
+                    <td data-order="16.13454240019044">trans<span class="extra-detail"><small>Angle: 163.9°</small></span></td>
+                    <td data-order="10.765100779611851">0.235</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 12</td>
+                    <td data-order="">0 / 18</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000030-">30</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1079.1228593636986">favored<span class="extra-detail"><small>Φ: -132.0°, Ψ: 154.2°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="12.119440009537811">trans<span class="extra-detail"><small>Angle: 167.9°</small></span></td>
+                    <td data-order="10.474161988559581">0.526</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 9</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000031-">31</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="3.0"><div data-status="#ffff99">3.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.9229894100663"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -74.0°, Ψ: 98.4°</small></span></td>
+                    <td data-order="1030.2758256159373"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 29.4°, 328.2°, 23.0°</small></span></td>
+                    <td data-order="0.07931159743603013">0.08</td>
+                    <td data-order="2.496342055608096">trans<span class="extra-detail"><small>Angle: -177.5°</small></span></td>
+                    <td data-order="30.99340632957449"><span class="cablam-display cablam-outlier-true">Outlier</span><span class="extra-detail"><small>Score: 0.007, CA geom: 0.240</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000032-">32</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1090.9445464690275">favored<span class="extra-detail"><small>Φ: 116.8°, Ψ: 149.1°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="11.903278225629947">trans<span class="extra-detail"><small>Angle: 168.1°</small></span></td>
+                    <td data-order="10.657429909398058">0.343</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 9</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000033-">33</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="1.0"><div data-status="#ffff99">1.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2099.1769127271923"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -73.1°, Ψ: 91.9°</small></span></td>
+                    <td data-order="1021.6571222656817"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 30.2°, 327.9°, 22.7°</small></span></td>
+                    <td data-order="0.063386476821832">0.06</td>
+                    <td data-order="4.179837148156906">trans<span class="extra-detail"><small>Angle: 175.8°</small></span></td>
+                    <td data-order="20.979621923598827"><span class="cablam-display mild-display">Disfavored</span><span class="extra-detail"><small>Score: 0.020, CA geom: 0.154</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000034-">34</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1095.1739237859977">favored<span class="extra-detail"><small>Φ: -87.2°, Ψ: 117.9°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="12.559094737531922">trans<span class="extra-detail"><small>Angle: 167.4°</small></span></td>
+                    <td data-order="10.375420876359973">0.625</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000035-">35</span></td>
+                    <td>ASN</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1086.1809322344452">favored<span class="extra-detail"><small>Φ: -71.4°, Ψ: 118.2°</small></span></td>
+                    <td data-order="1001.8416168110256"><span class="rotamer-call">favored - <span class="rotamer-name">m-40</span></span><span class="extra-detail"><small>Chi: 289.4°, 336.7°</small></span></td>
+                    <td data-order="0.03195349991836897">0.03</td>
+                    <td data-order="13.773755615836905">trans<span class="extra-detail"><small>Angle: 166.2°</small></span></td>
+                    <td data-order="10.4534307110078">0.547</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000036-">36</span></td>
+                    <td>LEU</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1073.6046640626614">favored<span class="extra-detail"><small>Φ: -92.9°, Ψ: 114.0°</small></span></td>
+                    <td data-order="1014.4861025981163"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 290.0°, 172.7°</small></span></td>
+                    <td data-order="0.03976363208884135">0.04</td>
+                    <td data-order="11.123260356011968">trans<span class="extra-detail"><small>Angle: 168.9°</small></span></td>
+                    <td data-order="10.288504922448475">0.711</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000037-">37</span></td>
+                    <td>GLU</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1062.3779234274605">favored<span class="extra-detail"><small>Φ: -96.1°, Ψ: 121.2°</small></span></td>
+                    <td data-order="1028.2146016526447"><span class="rotamer-call">favored - <span class="rotamer-name">tt0</span></span><span class="extra-detail"><small>Chi: 188.6°, 169.7°, 192.3°</small></span></td>
+                    <td data-order="0.07831663757778773">0.08</td>
+                    <td data-order="7.442498803006572">trans<span class="extra-detail"><small>Angle: 172.6°</small></span></td>
+                    <td data-order="10.293741293996835">0.706</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000038-">38</span></td>
+                    <td>TYR</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1057.0466572933594">favored<span class="extra-detail"><small>Φ: -107.8°, Ψ: 120.7°</small></span></td>
+                    <td data-order="1001.9685255557634"><span class="rotamer-call">favored - <span class="rotamer-name">m-80</span></span><span class="extra-detail"><small>Chi: 295.3°, 275.5°</small></span></td>
+                    <td data-order="0.013930699470909356">0.01</td>
+                    <td data-order="5.415183626016244">trans<span class="extra-detail"><small>Angle: 174.6°</small></span></td>
+                    <td data-order="10.286843999490277">0.713</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 14</td>
+                    <td data-order="">0 / 21</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000039-">39</span></td>
+                    <td>THR</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1076.7987537452036">favored<span class="extra-detail"><small>Φ: -93.3°, Ψ: 111.5°</small></span></td>
+                    <td data-order="1014.7321527300265"><span class="rotamer-call">favored - <span class="rotamer-name">m</span></span><span class="extra-detail"><small>Chi: 301.7°</small></span></td>
+                    <td data-order="0.058249316384345134">0.06</td>
+                    <td data-order="9.981473577743799">trans<span class="extra-detail"><small>Angle: 170.0°</small></span></td>
+                    <td data-order="10.280372211298104">0.720</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000040-">40</span></td>
+                    <td>ILE</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1075.1996244312052">favored<span class="extra-detail"><small>Φ: -94.5°, Ψ: 111.1°</small></span></td>
+                    <td data-order="1039.8325045022489"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 303.2°, 176.9°</small></span></td>
+                    <td data-order="0.06502932169359427">0.07</td>
+                    <td data-order="6.618636155599802">trans<span class="extra-detail"><small>Angle: 173.4°</small></span></td>
+                    <td data-order="10.281804266973875">0.718</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000041-">41</span></td>
+                    <td>VAL</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1074.0839119954085">favored<span class="extra-detail"><small>Φ: -91.5°, Ψ: 112.7°</small></span></td>
+                    <td data-order="1058.3276416793926"><span class="rotamer-call">favored - <span class="rotamer-name">t</span></span><span class="extra-detail"><small>Chi: 183.1°</small></span></td>
+                    <td data-order="0.0684480758476682">0.07</td>
+                    <td data-order="6.343124707153919">trans<span class="extra-detail"><small>Angle: 173.7°</small></span></td>
+                    <td data-order="10.28338665457188">0.717</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000042-">42</span></td>
+                    <td>ILE</td>
+                    <td>-</td>
+                    <td data-order="1.6"><div data-status="#ffff99">1.6</div></td>
+                    <td data-order="0.442"><span class="clash-overlap-display mild-display">-0.44Å</span><span class="extra-detail"><small>HG21&nbsp;with<br>ILE A 59&nbsp;HG21</small></span></td>
+                    <td data-order="1">1</td>
+                    
+                    <td data-order="1081.392297063248">favored<span class="extra-detail"><small>Φ: -97.5°, Ψ: 106.5°</small></span></td>
+                    <td data-order="1045.7373311061715"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 303.4°, 178.4°</small></span></td>
+                    <td data-order="0.06526257162437143">0.07</td>
+                    <td data-order="5.471442566925873">trans<span class="extra-detail"><small>Angle: 174.5°</small></span></td>
+                    <td data-order="10.283699978110661">0.716</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000043-">43</span></td>
+                    <td>THR</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1034.2358801101368">favored<span class="extra-detail"><small>Φ: -97.6°, Ψ: 115.8°</small></span></td>
+                    <td data-order="1086.8685956363836"><span class="rotamer-call">favored - <span class="rotamer-name">m</span></span><span class="extra-detail"><small>Chi: 311.5°</small></span></td>
+                    <td data-order="0.045290649561945936">0.05</td>
+                    <td data-order="6.227118503602185">trans<span class="extra-detail"><small>Angle: 173.8°</small></span></td>
+                    <td data-order="10.389032315158207">0.611</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000044-">44</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1087.683130233612">favored<span class="extra-detail"><small>Φ: -65.0°, Ψ: 123.9°</small></span></td>
+                    <td data-order="1042.26369127894"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 26.2°, 328.6°, 25.7°</small></span></td>
+                    <td data-order="0.05825437408052867">0.06</td>
+                    <td data-order="8.662288989178279">trans<span class="extra-detail"><small>Angle: 171.3°</small></span></td>
+                    <td data-order="10.778008890736222">0.222</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000045-">45</span></td>
+                    <td>HIS</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1087.629442764378">favored<span class="extra-detail"><small>Φ: -80.0°, Ψ: 106.9°</small></span></td>
+                    <td data-order="1094.6274005873802"><span class="rotamer-call">favored - <span class="rotamer-name">t70</span></span><span class="extra-detail"><small>Chi: 209.3°, 71.3°</small></span></td>
+                    <td data-order="0.07880081835578977">0.08</td>
+                    <td data-order="11.830478126946701">trans<span class="extra-detail"><small>Angle: 168.2°</small></span></td>
+                    <td data-order="10.44040832470698">0.560</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 12</td>
+                    <td data-order="">0 / 18</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000046-">46</span></td>
+                    <td>SER</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2099.1783786236288"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -70.0°, Ψ: 94.0°</small></span></td>
+                    <td data-order="1071.2277116401383"><span class="rotamer-call">favored - <span class="rotamer-name">p</span></span><span class="extra-detail"><small>Chi: 54.6°</small></span></td>
+                    <td data-order="0.023708093250254265">0.02</td>
+                    <td data-order="12.748723158878306">trans<span class="extra-detail"><small>Angle: 167.3°</small></span></td>
+                    <td data-order="10.424975757404727">0.575</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 7</td>
+                    <td data-order="">0 / 11</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000047-">47</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1049.0196126301778">favored<span class="extra-detail"><small>Φ: -56.5°, Ψ: 134.9°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="15.643903010482859">trans<span class="extra-detail"><small>Angle: 164.4°</small></span></td>
+                    <td data-order="10.70709250381081">0.293</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000048-">48</span></td>
+                    <td>GLU</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1096.593971231642">favored<span class="extra-detail"><small>Φ: -41.9°, Ψ: 131.0°</small></span></td>
+                    <td data-order="1037.224012548621"><span class="rotamer-call">favored - <span class="rotamer-name">mt-10</span></span><span class="extra-detail"><small>Chi: 295.1°, 174.5°, 131.9°</small></span></td>
+                    <td data-order="0.059041914154591806">0.06</td>
+                    <td data-order="4.8945104517375455">trans<span class="extra-detail"><small>Angle: -175.1°</small></span></td>
+                    <td data-order="10.907486647646165">0.093</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000049-">49</span></td>
+                    <td>GLU</td>
+                    <td>-</td>
+                    <td data-order="5.0"><div data-status="#ff9999">5.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="3099.9681458840732"><span class="ramachandran-display ramachandran-outlier">outlier</span><span class="extra-detail"><small>Φ: -63.2°, Ψ: 88.0°</small></span></td>
+                    <td data-order="1018.3591425200078"><span class="rotamer-call">favored - <span class="rotamer-name">mt-10</span></span><span class="extra-detail"><small>Chi: 290.6°, 183.5°, 151.5°</small></span></td>
+                    <td data-order="0.021054236628252863">0.02</td>
+                    <td data-order="10.494736083891524">trans<span class="extra-detail"><small>Angle: 169.5°</small></span></td>
+                    <td data-order="10.841234562895384">0.159</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000050-">50</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1082.0468356903139">favored<span class="extra-detail"><small>Φ: -113.8°, Ψ: 143.6°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="15.982109206218723">trans<span class="extra-detail"><small>Angle: 164.0°</small></span></td>
+                    <td data-order="10.453207773599006">0.547</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 9</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000051-">51</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.2111113342185"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -75.2°, Ψ: 83.8°</small></span></td>
+                    <td data-order="1041.4522006327975"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 32.1°, 327.2°, 22.1°</small></span></td>
+                    <td data-order="0.08686616381964715">0.09</td>
+                    <td data-order="2.8766282253387203">trans<span class="extra-detail"><small>Angle: 177.1°</small></span></td>
+                    <td data-order="10.945177689043609">0.055</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000052-">52</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1086.9544708384765">favored<span class="extra-detail"><small>Φ: -157.1°, Ψ: 146.1°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="3.567547547165077">trans<span class="extra-detail"><small>Angle: 176.4°</small></span></td>
+                    <td data-order="10.642447303374682">0.358</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 9</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000053-">53</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1089.505183683501">favored<span class="extra-detail"><small>Φ: -75.3°, Ψ: 127.4°</small></span></td>
+                    <td data-order="1027.4239906968232"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 31.0°, 328.1°, 21.5°</small></span></td>
+                    <td data-order="0.05276482558459383">0.05</td>
+                    <td data-order="2.8213240828052335">trans<span class="extra-detail"><small>Angle: -177.2°</small></span></td>
+                    <td data-order="10.909517357703312">0.090</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000054-">54</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.9158722098055"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: 93.8°, Ψ: 69.1°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="14.68964416111217">trans<span class="extra-detail"><small>Angle: 165.3°</small></span></td>
+                    <td data-order="10.942469284019918">0.058</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000055-">55</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1096.2096741682114">favored<span class="extra-detail"><small>Φ: -82.0°, Ψ: 114.2°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="18.88247740566223">trans<span class="extra-detail"><small>Angle: 161.1°</small></span></td>
+                    <td data-order="10.398394711071886">0.602</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000056-">56</span></td>
+                    <td>ASP</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1086.062504362533">favored<span class="extra-detail"><small>Φ: -64.0°, Ψ: 121.4°</small></span></td>
+                    <td data-order="1026.3914092936286"><span class="rotamer-call">favored - <span class="rotamer-name">m-30</span></span><span class="extra-detail"><small>Chi: 292.3°, 321.6°</small></span></td>
+                    <td data-order="0.014906042173790022">0.01</td>
+                    <td data-order="9.437009906918519">trans<span class="extra-detail"><small>Angle: 170.6°</small></span></td>
+                    <td data-order="10.581163924402338">0.419</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000057-">57</span></td>
+                    <td>SER</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1077.042612204044">favored<span class="extra-detail"><small>Φ: -84.2°, Ψ: 116.5°</small></span></td>
+                    <td data-order="1036.6715982720757"><span class="rotamer-call">favored - <span class="rotamer-name">m</span></span><span class="extra-detail"><small>Chi: 297.7°</small></span></td>
+                    <td data-order="0.012145092231676155">0.01</td>
+                    <td data-order="4.099475620047372">trans<span class="extra-detail"><small>Angle: 175.9°</small></span></td>
+                    <td data-order="10.393405818538255">0.607</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 7</td>
+                    <td data-order="">0 / 11</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000058-">58</span></td>
+                    <td>TYR</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1057.2663383130687">favored<span class="extra-detail"><small>Φ: -97.3°, Ψ: 132.7°</small></span></td>
+                    <td data-order="1002.6202451967746"><span class="rotamer-call">favored - <span class="rotamer-name">m-80</span></span><span class="extra-detail"><small>Chi: 298.4°, 274.8°</small></span></td>
+                    <td data-order="0.055426847514857394">0.06</td>
+                    <td data-order="4.975332669666528">trans<span class="extra-detail"><small>Angle: 175.0°</small></span></td>
+                    <td data-order="10.402410391350138">0.598</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 14</td>
+                    <td data-order="">0 / 21</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000059-">59</span></td>
+                    <td>ILE</td>
+                    <td>-</td>
+                    <td data-order="1.6"><div data-status="#ffff99">1.6</div></td>
+                    <td data-order="0.442"><span class="clash-overlap-display mild-display">-0.44Å</span><span class="extra-detail"><small>HG21&nbsp;with<br>ILE A 59&nbsp;HG21</small></span></td>
+                    <td data-order="1">1</td>
+                    
+                    <td data-order="1054.6919706810681">favored<span class="extra-detail"><small>Φ: -99.6°, Ψ: 117.8°</small></span></td>
+                    <td data-order="1024.2835185031586"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 299.2°, 175.0°</small></span></td>
+                    <td data-order="0.0702809249539343">0.07</td>
+                    <td data-order="6.307417480268299">trans<span class="extra-detail"><small>Angle: 173.7°</small></span></td>
+                    <td data-order="10.330709997630311">0.669</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000060-">60</span></td>
+                    <td>ILE</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1067.457941854184">favored<span class="extra-detail"><small>Φ: -91.3°, Ψ: 116.5°</small></span></td>
+                    <td data-order="1032.681065599845"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 301.1°, 176.1°</small></span></td>
+                    <td data-order="0.08804171955809995">0.09</td>
+                    <td data-order="8.736195927635947">trans<span class="extra-detail"><small>Angle: 171.3°</small></span></td>
+                    <td data-order="10.294017663310386">0.706</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000061-">61</span></td>
+                    <td>ILE</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1092.897750845068">favored<span class="extra-detail"><small>Φ: -99.3°, Ψ: 98.5°</small></span></td>
+                    <td data-order="1052.6624787413778"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 305.1°, 178.5°</small></span></td>
+                    <td data-order="0.08355964851278946">0.08</td>
+                    <td data-order="6.032633992162289">trans<span class="extra-detail"><small>Angle: 174.0°</small></span></td>
+                    <td data-order="10.279763893521086">0.720</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000062-">62</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1095.8638271086213">favored<span class="extra-detail"><small>Φ: -82.9°, Ψ: 116.1°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="11.313858274040513">trans<span class="extra-detail"><small>Angle: 168.7°</small></span></td>
+                    <td data-order="10.300483249830526">0.700</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000063-">63</span></td>
+                    <td>VAL</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1085.7585577369225">favored<span class="extra-detail"><small>Φ: -99.8°, Ψ: 103.0°</small></span></td>
+                    <td data-order="1061.9658903543711"><span class="rotamer-call">favored - <span class="rotamer-name">t</span></span><span class="extra-detail"><small>Chi: 183.8°</small></span></td>
+                    <td data-order="0.06223309981798265">0.06</td>
+                    <td data-order="11.833904769837659">trans<span class="extra-detail"><small>Angle: 168.2°</small></span></td>
+                    <td data-order="10.297038897049763">0.703</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000064-">64</span></td>
+                    <td>GLU</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1021.6319981359707">favored<span class="extra-detail"><small>Φ: -71.2°, Ψ: 120.2°</small></span></td>
+                    <td data-order="1096.9757925888382"><span class="rotamer-call">favored - <span class="rotamer-name">mt-10</span></span><span class="extra-detail"><small>Chi: 266.3°, 190.1°, 146.2°</small></span></td>
+                    <td data-order="0.056641755807966626">0.06</td>
+                    <td data-order="13.328839108128676">trans<span class="extra-detail"><small>Angle: 166.7°</small></span></td>
+                    <td data-order="10.549713927100825">0.450</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 16</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000065-">65</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.9630155768486"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -67.2°, Ψ: 105.6°</small></span></td>
+                    <td data-order="1036.4575527641355"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 26.8°, 329.0°, 24.3°</small></span></td>
+                    <td data-order="0.06953514442533394">0.07</td>
+                    <td data-order="6.713804512044021">trans<span class="extra-detail"><small>Angle: 173.3°</small></span></td>
+                    <td data-order="10.88286675252493">0.117</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000066-">66</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1064.231388328501">favored<span class="extra-detail"><small>Φ: -52.3°, Ψ: 128.8°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="17.811499881421128">trans<span class="extra-detail"><small>Angle: 162.2°</small></span></td>
+                    <td data-order="10.715805949583112">0.284</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000067-">67</span></td>
+                    <td>GLN</td>
+                    <td>-</td>
+                    <td data-order="5.3"><div data-status="#ff9999">5.3</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="3099.9646230737476"><span class="ramachandran-display ramachandran-outlier">outlier</span><span class="extra-detail"><small>Φ: -52.4°, Ψ: 101.3°</small></span></td>
+                    <td data-order="1045.8810092546557"><span class="rotamer-call">favored - <span class="rotamer-name">mt0</span></span><span class="extra-detail"><small>Chi: 287.7°, 191.8°, 340.7°</small></span></td>
+                    <td data-order="0.006114239263466676">0.01</td>
+                    <td data-order="6.8592195270268235">trans<span class="extra-detail"><small>Angle: -173.1°</small></span></td>
+                    <td data-order="10.70653600421747">0.293</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="4.15735699979092"><span class="angle-display angle-outlier-true">1 outlier / 15</span><span class="extra-detail"><small>Worst: OE1-CD-NE2: 118.4° (target 122.6°, dev -4.16σ)</small></span></td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000068-">68</span></td>
+                    <td>LEU</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.6271859665276"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -70.7°, Ψ: 97.5°</small></span></td>
+                    <td data-order="1020.5586312495964"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 288.4°, 168.4°</small></span></td>
+                    <td data-order="0.0530703949113359">0.05</td>
+                    <td data-order="13.540033257507957">trans<span class="extra-detail"><small>Angle: 166.5°</small></span></td>
+                    <td data-order="10.350587837202049">0.649</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000069-">69</span></td>
+                    <td>LYS</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.9546980440823"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -72.4°, Ψ: 82.1°</small></span></td>
+                    <td data-order="1050.6102284474046"><span class="rotamer-call">favored - <span class="rotamer-name">mttt</span></span><span class="extra-detail"><small>Chi: 270.6°, 188.1°, 176.3°, 179.4°</small></span></td>
+                    <td data-order="0.08436080059932134">0.08</td>
+                    <td data-order="15.853721475024344">trans<span class="extra-detail"><small>Angle: 164.1°</small></span></td>
+                    <td data-order="10.894615661525755">0.105</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000070-">70</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1077.0615565303005">favored<span class="extra-detail"><small>Φ: -154.9°, Ψ: 151.3°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="10.61640812492621">trans<span class="extra-detail"><small>Angle: 169.4°</small></span></td>
+                    <td data-order="10.648337873679703">0.352</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 9</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000071-">71</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="3.0"><div data-status="#ffff99">3.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.85777032956"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -77.4°, Ψ: 92.1°</small></span></td>
+                    <td data-order="1027.5452241918563"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 31.0°, 328.2°, 21.4°</small></span></td>
+                    <td data-order="0.07231019745219364">0.07</td>
+                    <td data-order="3.8847373415388518">trans<span class="extra-detail"><small>Angle: -176.1°</small></span></td>
+                    <td data-order="30.99367763570349"><span class="cablam-display cablam-outlier-true">Outlier</span><span class="extra-detail"><small>Score: 0.006, CA geom: 0.100</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000072-">72</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.311812359838"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: 172.3°, Ψ: 133.7°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="8.880958297408966">trans<span class="extra-detail"><small>Angle: 171.1°</small></span></td>
+                    <td data-order="10.908884444947521">0.091</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 9</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000073-">73</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1097.1812443821048">favored<span class="extra-detail"><small>Φ: -72.6°, Ψ: 109.6°</small></span></td>
+                    <td data-order="1029.4284920851658"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 29.3°, 329.2°, 21.4°</small></span></td>
+                    <td data-order="0.061334802044971284">0.06</td>
+                    <td data-order="3.9728433204750218">trans<span class="extra-detail"><small>Angle: 176.0°</small></span></td>
+                    <td data-order="10.902647218918544">0.097</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000074-">74</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="1.0"><div data-status="#ffff99">1.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.713461916361"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -134.0°, Ψ: 43.2°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="1.6813224802948525">trans<span class="extra-detail"><small>Angle: -178.3°</small></span></td>
+                    <td data-order="20.982881929746444"><span class="cablam-display mild-display">Disfavored</span><span class="extra-detail"><small>Score: 0.017, CA geom: 0.023<br>try beta sheet</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000075-">75</span></td>
+                    <td>ALA</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1084.4965321487896">favored<span class="extra-detail"><small>Φ: -82.3°, Ψ: 108.1°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="0.06503416873003623">0.07</td>
+                    <td data-order="14.939026799277684">trans<span class="extra-detail"><small>Angle: 165.1°</small></span></td>
+                    <td data-order="10.73175907479854">0.268</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 6</td>
+                    <td data-order="">0 / 10</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000076-">76</span></td>
+                    <td>THR</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1079.5077941024358">favored<span class="extra-detail"><small>Φ: -88.3°, Ψ: 110.1°</small></span></td>
+                    <td data-order="1057.0538298638614"><span class="rotamer-call">favored - <span class="rotamer-name">m</span></span><span class="extra-detail"><small>Chi: 304.8°</small></span></td>
+                    <td data-order="0.036561825321316514">0.04</td>
+                    <td data-order="11.462381235442678">trans<span class="extra-detail"><small>Angle: 168.5°</small></span></td>
+                    <td data-order="10.304297438433249">0.696</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000077-">77</span></td>
+                    <td>GLU</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1067.316373644663">favored<span class="extra-detail"><small>Φ: -82.3°, Ψ: 126.9°</small></span></td>
+                    <td data-order="1024.8249347926564"><span class="rotamer-call">favored - <span class="rotamer-name">tt0</span></span><span class="extra-detail"><small>Chi: 191.7°, 179.6°, 173.4°</small></span></td>
+                    <td data-order="0.06959732255536884">0.07</td>
+                    <td data-order="6.979244111539913">trans<span class="extra-detail"><small>Angle: 173.0°</small></span></td>
+                    <td data-order="10.44955238060493">0.550</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000078-">78</span></td>
+                    <td>ILE</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1063.1807250696693">favored<span class="extra-detail"><small>Φ: -103.3°, Ψ: 112.5°</small></span></td>
+                    <td data-order="1055.82207099567"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 303.7°, 180.4°</small></span></td>
+                    <td data-order="0.05532735724515224">0.06</td>
+                    <td data-order="5.3119536754092">trans<span class="extra-detail"><small>Angle: 174.7°</small></span></td>
+                    <td data-order="10.324935551890745">0.675</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000079-">79</span></td>
+                    <td>GLN</td>
+                    <td>-</td>
+                    <td data-order="1.1"><div data-status="#ffff99">1.1</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1055.7491754422983">favored<span class="extra-detail"><small>Φ: -107.7°, Ψ: 138.2°</small></span></td>
+                    <td data-order="1027.711537666861"><span class="rotamer-call">favored - <span class="rotamer-name">mt0</span></span><span class="extra-detail"><small>Chi: 292.6°, 187.1°, 359.0°</small></span></td>
+                    <td data-order="0.06793027069655769">0.07</td>
+                    <td data-order="5.204141102136987">trans<span class="extra-detail"><small>Angle: 174.8°</small></span></td>
+                    <td data-order="10.416893112437206">0.583</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="4.085103191177481"><span class="angle-display angle-outlier-true">1 outlier / 15</span><span class="extra-detail"><small>Worst: OE1-CD-NE2: 118.5° (target 122.6°, dev -4.09σ)</small></span></td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000080-">80</span></td>
+                    <td>MET</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1057.58658176174">favored<span class="extra-detail"><small>Φ: -97.2°, Ψ: 126.4°</small></span></td>
+                    <td data-order="1056.4185860620237"><span class="rotamer-call">favored - <span class="rotamer-name">mtp</span></span><span class="extra-detail"><small>Chi: 280.0°, 183.0°, 59.0°</small></span></td>
+                    <td data-order="0.041421188984015">0.04</td>
+                    <td data-order="12.365365073494416">trans<span class="extra-detail"><small>Angle: 167.6°</small></span></td>
+                    <td data-order="10.443073437627413">0.557</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000081-">81</span></td>
+                    <td>SER</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1066.408518918696">favored<span class="extra-detail"><small>Φ: -133.1°, Ψ: 127.2°</small></span></td>
+                    <td data-order="1067.1928413620308"><span class="rotamer-call">favored - <span class="rotamer-name">t</span></span><span class="extra-detail"><small>Chi: 183.1°</small></span></td>
+                    <td data-order="0.02162899476345804">0.02</td>
+                    <td data-order="8.963924909891773">trans<span class="extra-detail"><small>Angle: 171.0°</small></span></td>
+                    <td data-order="10.776243993583403">0.224</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 7</td>
+                    <td data-order="">0 / 11</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000082-">82</span></td>
+                    <td>SER</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1070.7333722116202">favored<span class="extra-detail"><small>Φ: 51.1°, Ψ: 43.0°</small></span></td>
+                    <td data-order="1090.928593955145"><span class="rotamer-call">favored - <span class="rotamer-name">m</span></span><span class="extra-detail"><small>Chi: 308.8°</small></span></td>
+                    <td data-order="0.08166640423023876">0.08</td>
+                    <td data-order="4.397733813245679">trans<span class="extra-detail"><small>Angle: 175.6°</small></span></td>
+                    <td data-order="10.674875804442935">0.325</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 7</td>
+                    <td data-order="">0 / 11</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000083-">83</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1020.0069453862825">favored<span class="extra-detail"><small>Φ: 77.5°, Ψ: 2.4°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="1.044040055053614">trans<span class="extra-detail"><small>Angle: 179.0°</small></span></td>
+                    <td data-order="10.16566442710955">0.834</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000084-">84</span></td>
+                    <td>ASN</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1055.4077279211187">favored<span class="extra-detail"><small>Φ: -108.3°, Ψ: 138.4°</small></span></td>
+                    <td data-order="1025.6621142242348"><span class="rotamer-call">favored - <span class="rotamer-name">m-40</span></span><span class="extra-detail"><small>Chi: 294.9°, 302.8°</small></span></td>
+                    <td data-order="0.049580061129266016">0.05</td>
+                    <td data-order="1.9094235479765587">trans<span class="extra-detail"><small>Angle: 178.1°</small></span></td>
+                    <td data-order="10.66397587702809">0.336</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000085-">85</span></td>
+                    <td>LEU</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1083.7874525428722">favored<span class="extra-detail"><small>Φ: -78.0°, Ψ: 113.7°</small></span></td>
+                    <td data-order="1088.829204525007"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 279.7°, 157.4°</small></span></td>
+                    <td data-order="0.0399407353592113">0.04</td>
+                    <td data-order="10.943438780005039">trans<span class="extra-detail"><small>Angle: 169.1°</small></span></td>
+                    <td data-order="10.423480492620678">0.577</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000086-">86</span></td>
+                    <td>LEU</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1059.3325359502285">favored<span class="extra-detail"><small>Φ: -104.2°, Ψ: 120.2°</small></span></td>
+                    <td data-order="1085.65567765086"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 283.7°, 156.7°</small></span></td>
+                    <td data-order="0.05461593152714632">0.05</td>
+                    <td data-order="5.590874501098256">trans<span class="extra-detail"><small>Angle: 174.4°</small></span></td>
+                    <td data-order="10.300007499701401">0.700</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000087-">87</span></td>
+                    <td>PHE</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1085.3407213068933">favored<span class="extra-detail"><small>Φ: -90.5°, Ψ: 101.9°</small></span></td>
+                    <td data-order="1000.746230340601"><span class="rotamer-call">favored - <span class="rotamer-name">m-80</span></span><span class="extra-detail"><small>Chi: 297.6°, 271.6°</small></span></td>
+                    <td data-order="0.043296304076616186">0.04</td>
+                    <td data-order="8.190930306663518">trans<span class="extra-detail"><small>Angle: 171.8°</small></span></td>
+                    <td data-order="10.28871422110958">0.711</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 13</td>
+                    <td data-order="">0 / 19</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000088-">88</span></td>
+                    <td>THR</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1092.1209473306678">favored<span class="extra-detail"><small>Φ: -85.5°, Ψ: 90.1°</small></span></td>
+                    <td data-order="1097.9595482689901"><span class="rotamer-call">favored - <span class="rotamer-name">p</span></span><span class="extra-detail"><small>Chi: 42.2°</small></span></td>
+                    <td data-order="0.1465800629433718">0.15</td>
+                    <td data-order="7.086691635598385">trans<span class="extra-detail"><small>Angle: 172.9°</small></span></td>
+                    <td data-order="10.935780800441673">0.064</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000089-">89</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="1.0"><div data-status="#ffff99">1.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2099.6649431985493"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: 167.9°, Ψ: 115.7°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="4.707243560823599">trans<span class="extra-detail"><small>Angle: 175.3°</small></span></td>
+                    <td data-order="10.805452606416315">0.195</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="4.060177437534342"><span class="angle-display angle-outlier-true">1 outlier / 8</span><span class="extra-detail"><small>Worst: C-N-CA: 129.3° (target 121.5°, dev 4.06σ)</small></span></td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000090-">90</span></td>
+                    <td>LYS</td>
+                    <td>-</td>
+                    <td data-order="6.0"><div data-status="#ff9999">6.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="3099.9994972449304"><span class="ramachandran-display ramachandran-outlier">outlier</span><span class="extra-detail"><small>Φ: 19.9°, Ψ: 110.3°</small></span></td>
+                    <td data-order="1074.8960345033445"><span class="rotamer-call">favored - <span class="rotamer-name">mttt</span></span><span class="extra-detail"><small>Chi: 263.1°, 180.8°, 176.3°, 176.8°</small></span></td>
+                    <td data-order="0.06204985214354813">0.06</td>
+                    <td data-order="1.054261862540443">trans<span class="extra-detail"><small>Angle: -178.9°</small></span></td>
+                    <td data-order="30.999988756907864"><span class="cablam-display cablam-outlier-true">Outlier</span><span class="extra-detail"><small>Score: 0.000, CA geom: 0.018</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="4.060177437534342"><span class="angle-display angle-outlier-true">1 outlier / 14</span><span class="extra-detail"><small>Worst: C-N-CA: 129.3° (target 121.5°, dev 4.06σ)</small></span></td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000091-">91</span></td>
+                    <td>LYS</td>
+                    <td>-</td>
+                    <td data-order="5.0"><div data-status="#ff9999">5.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="3099.9751382785635"><span class="ramachandran-display ramachandran-outlier">outlier</span><span class="extra-detail"><small>Φ: -28.9°, Ψ: 104.3°</small></span></td>
+                    <td data-order="1058.6571365452453"><span class="rotamer-call">favored - <span class="rotamer-name">tttt</span></span><span class="extra-detail"><small>Chi: 206.6°, 177.2°, 190.1°, 180.6°</small></span></td>
+                    <td data-order="0.1016507866266552">0.10</td>
+                    <td data-order="13.529172067915823">trans<span class="extra-detail"><small>Angle: 166.5°</small></span></td>
+                    <td data-order="10.684772707056732">0.315</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000092-">92</span></td>
+                    <td>LEU</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1093.0695544610473">favored<span class="extra-detail"><small>Φ: -64.2°, Ψ: 112.1°</small></span></td>
+                    <td data-order="1026.9954122475483"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 287.3°, 167.0°</small></span></td>
+                    <td data-order="0.054640707373058026">0.05</td>
+                    <td data-order="8.762850550608988">trans<span class="extra-detail"><small>Angle: 171.2°</small></span></td>
+                    <td data-order="10.557577625439466">0.442</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000093-">93</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="3.0"><div data-status="#ffff99">3.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1066.938711607524">favored<span class="extra-detail"><small>Φ: -67.6°, Ψ: 134.5°</small></span></td>
+                    <td data-order="1023.2372428614565"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 28.6°, 333.5°, 14.9°</small></span></td>
+                    <td data-order="0.031279354400149624">0.03</td>
+                    <td data-order="11.188879249114223">trans<span class="extra-detail"><small>Angle: 168.8°</small></span></td>
+                    <td data-order="30.99121894151161"><span class="cablam-display cablam-outlier-true">Outlier</span><span class="extra-detail"><small>Score: 0.009, CA geom: 0.290</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000094-">94</span></td>
+                    <td>TRP</td>
+                    <td>-</td>
+                    <td data-order="6.0"><div data-status="#ff9999">6.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="3099.99082093519"><span class="ramachandran-display ramachandran-outlier">outlier</span><span class="extra-detail"><small>Φ: 86.3°, Ψ: 53.1°</small></span></td>
+                    <td data-order="1083.2520428451708"><span class="rotamer-call">favored - <span class="rotamer-name">m100</span></span><span class="extra-detail"><small>Chi: 314.0°, 86.0°</small></span></td>
+                    <td data-order="0.2506130787864549"><span class="cbeta-display cbeta-outlier-true">0.25</span></td>
+                    <td data-order="1.5853475464947735">trans<span class="extra-detail"><small>Angle: 178.4°</small></span></td>
+                    <td data-order="30.999408710357553"><span class="cablam-display cablam-outlier-true">Outlier</span><span class="extra-detail"><small>Score: 0.001, CA geom: 0.028</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 17</td>
+                    <td data-order="">0 / 26</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000095-">95</span></td>
+                    <td>LEU</td>
+                    <td>-</td>
+                    <td data-order="6.3"><div data-status="#ff9999">6.3</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1055.460794533543">favored<span class="extra-detail"><small>Φ: -95.9°, Ψ: 109.1°</small></span></td>
+                    <td data-order="1083.377774560066"><span class="rotamer-call">favored - <span class="rotamer-name">mt</span></span><span class="extra-detail"><small>Chi: 280.2°, 160.3°</small></span></td>
+                    <td data-order="0.04600807494556911">0.05</td>
+                    <td data-order="242.32552630123695"><span class="omega-display highlight-extreme">twisted</span><span class="extra-detail"><small>Angle: 137.7°</small></span></td>
+                    <td data-order="10.886344051365347">0.114</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000096-">96</span></td>
+                    <td>PRO</td>
+                    <td>-</td>
+                    <td data-order="1.0"><div data-status="#ffff99">1.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1069.547577364579">favored<span class="extra-detail"><small>Φ: -62.9°, Ψ: 130.8°</small></span></td>
+                    <td data-order="1048.6177763595167"><span class="rotamer-call">favored - <span class="rotamer-name">Cg_endo</span></span><span class="extra-detail"><small>Chi: 25.4°, 331.0°, 22.7°</small></span></td>
+                    <td data-order="0.09916835891578547">0.10</td>
+                    <td data-order="9.600002942729446">trans<span class="extra-detail"><small>Angle: 170.4°</small></span></td>
+                    <td data-order="20.95390049592865"><span class="cablam-display mild-display">Disfavored</span><span class="extra-detail"><small>Score: 0.046, CA geom: 0.043</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000097-">97</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="1.0"><div data-status="#ffff99">1.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1088.4659840050056">favored<span class="extra-detail"><small>Φ: -47.6°, Ψ: 137.8°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="20.013923180023312">trans<span class="extra-detail"><small>Angle: -160.0°</small></span></td>
+                    <td data-order="20.973737647578538"><span class="cablam-display mild-display">Disfavored</span><span class="extra-detail"><small>Score: 0.026, CA geom: 0.060</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000098-">98</span></td>
+                    <td>ALA</td>
+                    <td>-</td>
+                    <td data-order="7.1"><div data-status="#ff9999">7.1</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1097.428747196211">favored<span class="extra-detail"><small>Φ: -75.5°, Ψ: 76.3°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="0.08295113354451421">0.08</td>
+                    <td data-order="245.4881268236099"><span class="omega-display highlight-extreme">twisted</span><span class="extra-detail"><small>Angle: 134.5°</small></span></td>
+                    <td data-order="10.507615520483167">0.492</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 6</td>
+                    <td data-order="">0 / 10</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000099-">99</span></td>
+                    <td>ASP</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.4981439485205"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -73.6°, Ψ: 76.7°</small></span></td>
+                    <td data-order="1082.3348368613188"><span class="rotamer-call">favored - <span class="rotamer-name">p0</span></span><span class="extra-detail"><small>Chi: 56.5°, 330.7°</small></span></td>
+                    <td data-order="0.1499863421164006">0.15</td>
+                    <td data-order="14.92881901540295">trans<span class="extra-detail"><small>Angle: 165.1°</small></span></td>
+                    <td data-order="10.362410739908334">0.638</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="">0 / 14</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000100-">100</span></td>
+                    <td>THR</td>
+                    <td>-</td>
+                    <td data-order="0.0"><div data-status="#99ff99">0.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2098.1169422725"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -74.2°, Ψ: 86.3°</small></span></td>
+                    <td data-order="1086.5511300359904"><span class="rotamer-call">favored - <span class="rotamer-name">p</span></span><span class="extra-detail"><small>Chi: 47.3°</small></span></td>
+                    <td data-order="0.0161119454185056">0.02</td>
+                    <td data-order="25.52899736884632">trans<span class="extra-detail"><small>Angle: 154.5°</small></span></td>
+                    <td data-order="10.883546838897123">0.116</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 8</td>
+                    <td data-order="">0 / 13</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000101-">101</span></td>
+                    <td>GLN</td>
+                    <td>-</td>
+                    <td data-order="4.5"><div data-status="#ff9999">4.5</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2099.243585672552"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -165.2°, Ψ: 104.2°</small></span></td>
+                    <td data-order="2098.5356945459653"><span class="rotamer-display mild-display"><span class="rotamer-call">allowed - <span class="rotamer-name">mt0</span></span></span><span class="extra-detail"><small>Chi: 253.3°, 178.1°, 35.2°</small></span></td>
+                    <td data-order="0.14391242391347067">0.14</td>
+                    <td data-order="232.8736685426847"><span class="omega-display highlight-extreme">twisted</span><span class="extra-detail"><small>Angle: 147.1°</small></span></td>
+                    <td data-order="30.998043696719524"><span class="cablam-display cablam-outlier-true">Outlier</span><span class="extra-detail"><small>Score: 0.002, CA geom: 0.119<br>try beta sheet</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 10</td>
+                    <td data-order="">0 / 15</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000102-">102</span></td>
+                    <td>GLY</td>
+                    <td>-</td>
+                    <td data-order="9.4"><div data-status="#ff9999">9.4</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="3099.9853730719815"><span class="ramachandran-display ramachandran-outlier">outlier</span><span class="extra-detail"><small>Φ: 63.2°, Ψ: 96.1°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    <td data-order="248.30586961422222"><span class="omega-display highlight-extreme">twisted</span><span class="extra-detail"><small>Angle: 131.7°</small></span></td>
+                    <td data-order="20.971356058392157"><span class="cablam-display mild-display">Disfavored</span><span class="extra-detail"><small>Score: 0.029, CA geom: 0.083<br>try beta sheet</small></span></td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 5</td>
+                    <td data-order="">0 / 8</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000103-">103</span></td>
+                    <td>SER</td>
+                    <td>-</td>
+                    <td data-order="4.4"><div data-status="#ff9999">4.4</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="1079.26729391325">favored<span class="extra-detail"><small>Φ: -49.5°, Ψ: 133.3°</small></span></td>
+                    <td data-order="1080.517336656265"><span class="rotamer-call">favored - <span class="rotamer-name">m</span></span><span class="extra-detail"><small>Chi: 305.1°</small></span></td>
+                    <td data-order="0.12623356898207158">0.13</td>
+                    <td data-order="235.63072574155095"><span class="omega-display highlight-extreme">twisted</span><span class="extra-detail"><small>Angle: 144.4°</small></span></td>
+                    <td data-order="10.867128623133665">0.133</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 7</td>
+                    <td data-order="">0 / 11</td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000104-">104</span></td>
+                    <td>ASN</td>
+                    <td>-</td>
+                    <td data-order="7.3"><div data-status="#ff9999">7.3</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="2099.250287998584"><span class="ramachandran-display mild-display">allowed</span><span class="extra-detail"><small>Φ: -168.1°, Ψ: 117.0°</small></span></td>
+                    <td data-order="1093.7807912324643"><span class="rotamer-call">favored - <span class="rotamer-name">m-40</span></span><span class="extra-detail"><small>Chi: 266.0°, 343.0°</small></span></td>
+                    <td data-order="0.09323645384403789">0.09</td>
+                    <td data-order="244.68182908173165"><span class="omega-display highlight-extreme">twisted</span><span class="extra-detail"><small>Angle: 135.3°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 9</td>
+                    <td data-order="4.853079048263116"><span class="angle-display angle-outlier-true">1 outlier / 14</span><span class="extra-detail"><small>Worst: C-N-CA: 130.4° (target 121.7°, dev 4.85σ)</small></span></td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                <tr>
+                    <td>A</td>
+                    <td><span data-order="A-000105-">105</span></td>
+                    <td>TRP</td>
+                    <td>-</td>
+                    <td data-order="2.0"><div data-status="#ffff99">2.0</div></td>
+                    <td data-order="">-</td>
+                    <td data-order="0">0</td>
+                    
+                    <td data-order="">-</td>
+                    <td data-order="1076.0165395380777"><span class="rotamer-call">favored - <span class="rotamer-name">m100</span></span><span class="extra-detail"><small>Chi: 313.6°, 98.0°</small></span></td>
+                    <td data-order="0.27883828907079006"><span class="cbeta-display cbeta-outlier-true">0.28</span></td>
+                    <td data-order="17.394651560683883">trans<span class="extra-detail"><small>Angle: 162.6°</small></span></td>
+                    <td data-order="">-</td>
+                    <td data-order="">-</td>
+                    
+                    <td data-order="">0 / 17</td>
+                    <td data-order="4.853079048263116"><span class="angle-display angle-outlier-true">1 outlier / 25</span><span class="extra-detail"><small>Worst: C-N-CA: 130.4° (target 121.7°, dev 4.85σ)</small></span></td>
+                    <td data-order="0">-</td>
+                    <td data-order="">-</td>
+                    
+                    
+                </tr>
+                
+                
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.5/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.5/js/buttons.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.5/js/buttons.colVis.min.js"></script>
+
+    <script>
+    $(document).ready(function() {
+        var flags = {
+            hasProtein: true,
+            hasRna: false,
+            hasWater: false
+        };
+
+        // Build column visibility buttons
+        var residueTableButtons = [
+            { extend: 'colvis', text: 'General', fade: 0,
+              columns: (function() { var c=[]; for(var i=0;i<7;i++) c.push(i); return c; })() }
+        ];
+
+        var btnColIndex = 7;
+
+        if (flags.hasProtein) {
+            var proteinCols = [];
+            for (var i = 0; i < 6; i++) proteinCols.push(btnColIndex + i);
+            residueTableButtons.push({ extend: 'colvis', text: 'Protein', fade: 0, columns: proteinCols });
+            btnColIndex += 6;
+        }
+
+        var geomCols = [btnColIndex, btnColIndex + 1, btnColIndex + 2, btnColIndex + 3];
+        residueTableButtons.push({ extend: 'colvis', text: 'Geometry', fade: 0, columns: geomCols });
+        btnColIndex += 4;
+
+        if (flags.hasRna) {
+            var rnaCols = [btnColIndex, btnColIndex + 1];
+            residueTableButtons.push({ extend: 'colvis', text: 'Nucleic Acid', fade: 0, columns: rnaCols });
+            btnColIndex += 2;
+        }
+
+        if (flags.hasWater) {
+            residueTableButtons.push({ extend: 'colvis', text: 'Water', fade: 0, columns: [btnColIndex] });
+        }
+
+        // Validation columns sort by the severity in data-order: worst first on the first
+        // click, and residues the check does not cover ('') last in both directions.
+        function bySeverity(dir) {
+            return function(a, b) {
+                if (a === '' || b === '') return (a === '') - (b === '');
+                return dir * (parseFloat(a) - parseFloat(b));
+            };
+        }
+        DataTable.ext.type.order['severity-asc'] = bySeverity(1);
+        DataTable.ext.type.order['severity-desc'] = bySeverity(-1);
+
+        var table = $('#residueTable').DataTable({
+            "columnDefs": [{ "targets": 'sev', "type": 'severity', "orderSequence": ['desc', 'asc'] }],
+            "serverSide": false,
+            "paging": true,
+            "pageLength": 100,
+            "lengthMenu": [[50, 100, 500, -1], [50, 100, 500, "All"]],
+            "searching": true,
+            "ordering": true,
+            "info": true,
+            "buttons": residueTableButtons,
+            "order": [[1, 'asc']],
+            "initComplete": function() {
+                this.api().buttons().container().appendTo($('#columnVisibilityButtons'));
+            }
+        });
+
+        // Client-side outlier filter (must be after table init)
+        $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+            if (!$('#showOutliersOnly').is(':checked')) return true;
+            var row = table.row(dataIndex).node();
+            return $(row).find('.clash-overlap-display, .rna-suite-outlier-true, .highlight-extreme, .chi5-outlier, .ramachandran-outlier, .rotamer-outlier, .cbeta-outlier-true, .omega-outlier-true, .chiral-outlier-true, .planarity-outlier-true, .bond-outlier-true, .angle-outlier-true, .cablam-outlier-true, .rna-pucker-outlier-true, .undowser-outlier-true').length > 0;
+        });
+
+        $('#showOutliersOnly').on('change', function() {
+            table.draw();
+        });
+
+        $('#toggleExtraDetails').on('change', function() {
+            $('#residueTable').toggleClass('show-extra-details', this.checked);
+        });
+    });
+    </script>
+</body>
+</html>
